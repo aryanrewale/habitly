@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - Habitly</title>
+    <link rel="stylesheet" href="landing.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="habitly_-removebg-preview.png" alt="Habitly Logo" class="logo-image">
+            </div>
+            <div class="nav-center">
+                <a href="index.html">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="support-section">
+        <div class="container">
+            <div class="policy-header">
+                <h1>Support Center</h1>
+                <p>Find answers to common questions and get help with Habitly</p>
+            </div>
+            
+            <div class="support-content">
+                <div class="support-categories">
+                    <div class="support-category">
+                        <div class="category-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Getting Started</h3>
+                        <p>Learn how to set up your account and begin your health journey</p>
+                    </div>
+
+                    <div class="support-category">
+                        <div class="category-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Tracking & Analytics</h3>
+                        <p>Understand your health data and progress tracking features</p>
+                    </div>
+
+                    <div class="support-category">
+                        <div class="category-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>AI Features</h3>
+                        <p>Get the most out of your AI health coach and recommendations</p>
+                    </div>
+                </div>
+
+                <div class="faq-section">
+                    <h2>Frequently Asked Questions</h2>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>How do I create my health profile?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>After signing up, go to the Profile section and enter your basic information including height, weight, age, and health goals. This helps our AI provide personalized recommendations.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>How accurate are the AI recommendations?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Our AI uses advanced algorithms trained on extensive health data. However, recommendations are for informational purposes only and should not replace professional medical advice.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>Can I sync data from other fitness apps?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, Habitly integrates with popular fitness trackers and health apps to provide a comprehensive view of your wellness journey.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>Is my health data secure?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Absolutely. We use enterprise-grade encryption and follow strict privacy protocols to protect your personal health information.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>How do I contact customer support?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can reach our support team via email at support@habitly.com or through the contact form on our Contact Us page. We respond within 24 hours.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="support-contact">
+                    <h2>Still Need Help?</h2>
+                    <p>Can't find what you're looking for? Our support team is here to help.</p>
+                    <a href="contact-us.html" class="support-btn">Contact Support</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const answer = faqItem.querySelector('.faq-answer');
+            const icon = element.querySelector('i');
+            
+            faqItem.classList.toggle('active');
+            
+            if (faqItem.classList.contains('active')) {
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                answer.style.maxHeight = '0';
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+</html>

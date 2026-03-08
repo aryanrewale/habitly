@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Habitly</title>
+    <link rel="stylesheet" href="landing.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="habitly_-removebg-preview.png" alt="Habitly Logo" class="logo-image">
+            </div>
+            <div class="nav-center">
+                <a href="index.html">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="modern-contact-section">
+        <div class="container">
+            <div class="contact-hero">
+                <h1>Get in Touch</h1>
+                <p>We're here to help you on your health journey. Reach out anytime!</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-cards">
+                    <div class="contact-card">
+                        <div class="card-icon email">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email Support</h3>
+                        <p>support@habitly.com</p>
+                        <span class="response-time">Response within 24 hours</span>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="card-icon phone">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Call Us</h3>
+                        <p>+1 (555) 123-4567</p>
+                        <span class="response-time">Mon-Fri, 9AM-6PM EST</span>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="card-icon chat">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Live Chat</h3>
+                        <p>Available 24/7</p>
+                        <span class="response-time">Instant response</span>
+                    </div>
+                </div>
+
+                <div class="contact-form-modern">
+                    <div class="form-header">
+                        <h2>Send us a Message</h2>
+                        <p>Fill out the form below and we'll get back to you soon</p>
+                    </div>
+                    
+                    <form class="modern-form" id="modernContactForm">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <input type="text" id="firstName" required>
+                                <label for="firstName">First Name</label>
+                                <div class="input-line"></div>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="lastName" required>
+                                <label for="lastName">Last Name</label>
+                                <div class="input-line"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <input type="email" id="modernEmail" required>
+                            <label for="modernEmail">Email Address</label>
+                            <div class="input-line"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <select id="modernSubject" required>
+                                <option value=""></option>
+                                <option value="general">General Inquiry</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="billing">Billing Question</option>
+                                <option value="feedback">Feedback</option>
+                            </select>
+                            <label for="modernSubject">Subject</label>
+                            <div class="input-line"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <textarea id="modernMessage" rows="4" required></textarea>
+                            <label for="modernMessage">Your Message</label>
+                            <div class="input-line"></div>
+                        </div>
+                        
+                        <button type="submit" class="modern-submit-btn">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Modern form animations
+        document.querySelectorAll('.input-group input, .input-group textarea, .input-group select').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', () => {
+                if (!input.value) {
+                    input.parentElement.classList.remove('focused');
+                }
+            });
+            
+            // Check if input has value on load
+            if (input.value) {
+                input.parentElement.classList.add('focused');
+            }
+        });
+
+        document.getElementById('modernContactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = document.querySelector('.modern-submit-btn');
+            btn.innerHTML = '<span>Sending...</span><i class="fas fa-spinner fa-spin"></i>';
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span>Message Sent!</span><i class="fas fa-check"></i>';
+                btn.style.background = 'linear-gradient(135deg, #00b894, #00a085)';
+                
+                setTimeout(() => {
+                    document.getElementById('modernContactForm').reset();
+                    btn.innerHTML = '<span>Send Message</span><i class="fas fa-paper-plane"></i>';
+                    btn.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+                    document.querySelectorAll('.input-group').forEach(group => {
+                        group.classList.remove('focused');
+                    });
+                }, 2000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

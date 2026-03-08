@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habitly - Dashboard</title>
+    <link rel="stylesheet" href="app-clean.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fas fa-heartbeat"></i>
+        </div>
+        <div class="nav-menu">
+            <a class="nav-item active" data-section="dashboard" onclick="showSection('dashboard')">
+                <i class="fas fa-home"></i>
+            </a>
+            <a class="nav-item" data-section="meals" onclick="showSection('meals')">
+                <i class="fas fa-utensils"></i>
+            </a>
+            <a class="nav-item" data-section="workouts" onclick="showSection('workouts')">
+                <i class="fas fa-dumbbell"></i>
+            </a>
+            <a class="nav-item" data-section="profile" onclick="showSection('profile')">
+                <i class="fas fa-user"></i>
+            </a>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i>
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="header">
+                <h1>Dashboard</h1>
+                <p>Track your health metrics</p>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-fire"></i></div>
+                    <div class="card-content">
+                        <h3 id="calories">0</h3>
+                        <p>Calories</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-drumstick-bite"></i></div>
+                    <div class="card-content">
+                        <h3 id="protein">0g</h3>
+                        <p>Protein</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-droplet"></i></div>
+                    <div class="card-content">
+                        <h3 id="water">0/8</h3>
+                        <p>Water</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-dumbbell"></i></div>
+                    <div class="card-content">
+                        <h3 id="workouts">0</h3>
+                        <p>Workouts</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-weight-scale"></i></div>
+                    <div class="card-content">
+                        <h3 id="weight">0kg</h3>
+                        <p>Weight</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="card-content">
+                        <h3 id="score">0%</h3>
+                        <p>Score</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <button class="btn" onclick="openModal('mealModal')">
+                    <i class="fas fa-plus"></i> Add Meal
+                </button>
+                <button class="btn" onclick="openModal('workoutModal')">
+                    <i class="fas fa-plus"></i> Add Workout
+                </button>
+                <button class="btn" onclick="addWater(1)">
+                    <i class="fas fa-plus"></i> Add Water
+                </button>
+            </div>
+        </section>
+
+        <!-- Meals Section -->
+        <section id="meals" class="section">
+            <div class="header">
+                <h1>Meals</h1>
+                <button class="btn" onclick="openModal('mealModal')">
+                    <i class="fas fa-plus"></i> Add Meal
+                </button>
+            </div>
+
+            <div class="meal-groups">
+                <div class="meal-group">
+                    <h3><i class="fas fa-sun"></i> Breakfast</h3>
+                    <div id="breakfast-list"></div>
+                </div>
+
+                <div class="meal-group">
+                    <h3><i class="fas fa-cloud-sun"></i> Lunch</h3>
+                    <div id="lunch-list"></div>
+                </div>
+
+                <div class="meal-group">
+                    <h3><i class="fas fa-moon"></i> Dinner</h3>
+                    <div id="dinner-list"></div>
+                </div>
+
+                <div class="meal-group">
+                    <h3><i class="fas fa-cookie-bite"></i> Snacks</h3>
+                    <div id="snacks-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workouts Section -->
+        <section id="workouts" class="section">
+            <div class="header">
+                <h1>Workouts</h1>
+                <button class="btn" onclick="openModal('workoutModal')">
+                    <i class="fas fa-plus"></i> Add Workout
+                </button>
+            </div>
+
+            <div id="workout-list" class="workout-list"></div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="header">
+                <h1>Profile</h1>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h2 id="profile-name">User</h2>
+                <p id="profile-email">email@example.com</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Meal Modal -->
+    <div id="mealModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Meal</h2>
+                <button onclick="closeModal('mealModal')">&times;</button>
+            </div>
+            <form onsubmit="addMeal(event)">
+                <select name="mealType" required>
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                    <option value="snacks">Snacks</option>
+                </select>
+                <input type="text" name="foodName" placeholder="Food name" required>
+                <input type="number" name="calories" placeholder="Calories" required>
+                <input type="number" name="protein" placeholder="Protein (g)">
+                <button type="submit" class="btn">Add Meal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Workout Modal -->
+    <div id="workoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Workout</h2>
+                <button onclick="closeModal('workoutModal')">&times;</button>
+            </div>
+            <form onsubmit="addWorkout(event)">
+                <select name="workoutType" required>
+                    <option value="cardio">Cardio</option>
+                    <option value="strength">Strength</option>
+                    <option value="yoga">Yoga</option>
+                    <option value="hiit">HIIT</option>
+                </select>
+                <input type="text" name="workoutName" placeholder="Workout name" required>
+                <input type="number" name="duration" placeholder="Duration (min)" required>
+                <input type="number" name="caloriesBurned" placeholder="Calories burned">
+                <button type="submit" class="btn">Add Workout</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app-clean.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "name": "Habitly AI Chatbot Advanced",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "habitly-chatbot",
+        "responseMode": "responseNode"
+      },
+      "id": "Webhook_HabitlyChatbot",
+      "name": "Habitly Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        180,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body || {};\nconst user = body.user || {};\nconst profile = body.profile || {};\nconst dashboard = body.dashboard || {};\nconst message = String(body.message || '').trim();\n\nconst userId = String(user.id || user.email || 'guest').trim() || 'guest';\nconst routeMap = {\n  nutrition: ['meal', 'food', 'nutrition', 'calorie', 'diet', 'protein', 'carb', 'fat', 'snack', 'breakfast', 'lunch', 'dinner'],\n  workouts: ['workout', 'exercise', 'gym', 'strength', 'cardio', 'hiit', 'yoga', 'training'],\n  hydration: ['water', 'hydration', 'drink'],\n  progress: ['weight', 'bmi', 'progress', 'measurement', 'waist', 'hips', 'chest'],\n  recovery: ['sleep', 'recovery', 'stress', 'rest']\n};\n\nconst lower = message.toLowerCase();\nlet routeHint = 'general';\nfor (const [route, words] of Object.entries(routeMap)) {\n  if (words.some((w) => lower.includes(w))) {\n    routeHint = route;\n    break;\n  }\n}\n\nconst memoryStore = $getWorkflowStaticData('global');\nif (!memoryStore.habitlyMemory) memoryStore.habitlyMemory = {};\nconst history = Array.isArray(memoryStore.habitlyMemory[userId]) ? memoryStore.habitlyMemory[userId] : [];\nconst lastTurns = history.slice(-6);\n\nconst contextBlock = {\n  user: {\n    id: user.id || '',\n    firstName: user.firstName || '',\n    lastName: user.lastName || ''\n  },\n  profile: {\n    age: profile.age || null,\n    height: profile.height || null,\n    weight: profile.weight || null,\n    goal: profile.goal || '',\n    activityLevel: profile.activityLevel || ''\n  },\n  dashboard: {\n    todayCalories: dashboard.todayCalories || 0,\n    todayWater: dashboard.todayWater || 0,\n    weeklyWorkouts: dashboard.weeklyWorkouts || 0,\n    bmi: dashboard.bmi || 0\n  },\n  routeHint\n};\n\nconst schema = {\n  type: 'object',\n  additionalProperties: false,\n  properties: {\n    route: {\n      type: 'string',\n      enum: ['nutrition', 'workouts', 'hydration', 'progress', 'recovery', 'general']\n    },\n    reply: { type: 'string' },\n    suggestions: {\n      type: 'array',\n      maxItems: 4,\n      items: { type: 'string' }\n    },\n    actions: {\n      type: 'array',\n      maxItems: 5,\n      items: {\n        type: 'object',\n        additionalProperties: false,\n        properties: {\n          label: { type: 'string' },\n          intent: { type: 'string' }\n        },\n        required: ['label', 'intent']\n      }\n    }\n  },\n  required: ['route', 'reply', 'suggestions', 'actions']\n};\n\nconst messages = [\n  {\n    role: 'system',\n    content: 'You are Habitly AI Coach. Be practical, concise, and motivating without fluff. Give actionable health guidance aligned to user goal/activity. Never provide medical diagnosis. For severe symptoms, advise consulting a qualified healthcare professional.'\n  },\n  {\n    role: 'system',\n    content: `Use this route hint when relevant: ${routeHint}. If unsure, use general.`\n  },\n  {\n    role: 'system',\n    content: `User context JSON: ${JSON.stringify(contextBlock)}`\n  }\n];\n\nfor (const turn of lastTurns) {\n  if (turn.user) messages.push({ role: 'user', content: turn.user });\n  if (turn.assistant) messages.push({ role: 'assistant', content: turn.assistant });\n}\n\nmessages.push({ role: 'user', content: message });\n\nreturn [{\n  json: {\n    userId,\n    memoryStore,\n    history,\n    latestUserMessage: message,\n    openaiBody: {\n      model: 'gpt-4o-mini',\n      temperature: 0.35,\n      messages,\n      response_format: {\n        type: 'json_schema',\n        json_schema: {\n          name: 'habitly_chat_response',\n          schema,\n          strict: true\n        }\n      }\n    }\n  }\n}];"
+      },
+      "id": "Code_BuildPromptWithMemory",
+      "name": "Build Prompt + Memory",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.OPENAI_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{$json.openaiBody}}"
+      },
+      "id": "HTTP_OpenAI",
+      "name": "OpenAI Chat Completion",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        760,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $('Build Prompt + Memory').first().json;\nconst raw = $json.choices?.[0]?.message?.content || '{}';\n\nlet parsed;\ntry {\n  parsed = JSON.parse(raw);\n} catch {\n  parsed = {\n    route: 'general',\n    reply: 'I could not generate a structured response right now. Please try again.',\n    suggestions: [],\n    actions: []\n  };\n}\n\nconst reply = String(parsed.reply || '').trim() || 'I could not generate a response right now.';\nconst route = String(parsed.route || 'general').trim() || 'general';\nconst suggestions = Array.isArray(parsed.suggestions)\n  ? parsed.suggestions.map((s) => String(s || '').trim()).filter(Boolean).slice(0, 4)\n  : [];\nconst actions = Array.isArray(parsed.actions)\n  ? parsed.actions\n      .map((a) => ({\n        label: String(a?.label || '').trim(),\n        intent: String(a?.intent || '').trim()\n      }))\n      .filter((a) => a.label && a.intent)\n      .slice(0, 5)\n  : [];\n\nconst memoryStore = input.memoryStore;\nif (!memoryStore.habitlyMemory) memoryStore.habitlyMemory = {};\nconst userId = input.userId;\nconst existing = Array.isArray(memoryStore.habitlyMemory[userId]) ? memoryStore.habitlyMemory[userId] : [];\nexisting.push({\n  t: new Date().toISOString(),\n  user: input.latestUserMessage,\n  assistant: reply,\n  route\n});\nmemoryStore.habitlyMemory[userId] = existing.slice(-20);\n\nreturn [{\n  json: {\n    route,\n    reply,\n    suggestions,\n    actions\n  }\n}];"
+      },
+      "id": "Code_ParseAndSaveMemory",
+      "name": "Parse + Save Memory",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1020,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{$json}}"
+      },
+      "id": "Respond_Webhook",
+      "name": "Respond to Habitly",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.3,
+      "position": [
+        1260,
+        280
+      ]
+    }
+  ],
+  "connections": {
+    "Habitly Webhook": {
+      "main": [
+        [
+          {
+            "node": "Build Prompt + Memory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Prompt + Memory": {
+      "main": [
+        [
+          {
+            "node": "OpenAI Chat Completion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Completion": {
+      "main": [
+        [
+          {
+            "node": "Parse + Save Memory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse + Save Memory": {
+      "main": [
+        [
+          {
+            "node": "Respond to Habitly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "habitly-ai-chatbot-advanced-v1",
+  "id": "habitly_ai_chatbot_advanced_v1",
+  "tags": []
+}

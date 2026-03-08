@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Habitly</title>
+    <script>
+        (function () {
+            var savedTheme = localStorage.getItem('habitly-theme');
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="landing.css?v=20260301e">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text);
+            background-color: var(--bg);
+            background-image: var(--wallpaper-image);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .legal-page {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 2rem 1rem 3.5rem;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .legal-page.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .legal-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .legal-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            font-size: 1.5rem;
+        }
+
+        .legal-brand img {
+            height: 38px;
+            width: auto;
+            object-fit: contain;
+            filter: var(--logo-filter) var(--logo-shadow);
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+
+        .legal-home-link {
+            text-decoration: none;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.5rem 0.9rem;
+            font-weight: 600;
+            background: color-mix(in srgb, var(--bg-secondary) 72%, transparent);
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .legal-home-link:hover {
+            border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+            transform: translateY(-1px);
+        }
+
+        .legal-hero {
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 1.4rem 1.3rem;
+            background: color-mix(in srgb, var(--bg) 78%, transparent);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+        }
+
+        .legal-eyebrow {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .legal-title {
+            margin: 0.45rem 0 0;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .legal-subtitle {
+            margin: 0.8rem 0 0;
+            max-width: 72ch;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.98rem;
+        }
+
+        .legal-meta {
+            margin-top: 0.95rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .legal-grid {
+            margin-top: 1.1rem;
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .legal-section {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1rem;
+            background: color-mix(in srgb, var(--bg-secondary) 62%, transparent);
+        }
+
+        .legal-section h2 {
+            margin: 0 0 0.55rem;
+            font-size: 1.02rem;
+            line-height: 1.3;
+        }
+
+        .legal-section p,
+        .legal-section li {
+            margin: 0;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .legal-section p + p {
+            margin-top: 0.52rem;
+        }
+
+        .legal-section ul {
+            margin: 0.42rem 0 0;
+            padding-left: 1.1rem;
+        }
+
+        .legal-section li + li {
+            margin-top: 0.35rem;
+        }
+
+        .legal-note {
+            margin-top: 1.1rem;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            text-align: center;
+        }
+
+        .legal-note a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        @media (min-width: 860px) {
+            .legal-page {
+                padding-top: 2.8rem;
+            }
+
+            .legal-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .legal-section.span-2 {
+                grid-column: span 2;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+    <main class="legal-page">
+        <header class="legal-topbar">
+            <a class="legal-brand" href="index.html" aria-label="Go to Habitly home">
+                <img src="habitly_-removebg-preview.png" alt="Habitly logo">
+            </a>
+            <a class="legal-home-link" href="index.html?auth=signup&skipIntro=1">Back to Home</a>
+        </header>
+
+        <section class="legal-hero">
+            <p class="legal-eyebrow">Legal</p>
+            <h1 class="legal-title">Terms of Service</h1>
+            <p class="legal-subtitle">
+                These Terms of Service govern your access to and use of Habitly. By creating an account or using the platform,
+                you agree to the terms below.
+            </p>
+            <div class="legal-meta">Last updated: March 1, 2026</div>
+        </section>
+
+        <section class="legal-grid" aria-label="Terms details">
+            <article class="legal-section">
+                <h2>1. Acceptance of Terms</h2>
+                <p>By accessing Habitly, you agree to these Terms and our Privacy Policy. If you do not agree, you must stop using the service.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>2. Eligibility</h2>
+                <p>You must provide accurate details and be legally able to enter a binding agreement in your jurisdiction.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>3. Account Responsibilities</h2>
+                <ul>
+                    <li>Keep your credentials confidential.</li>
+                    <li>Notify us of unauthorized use immediately.</li>
+                    <li>You are responsible for activity on your account.</li>
+                </ul>
+            </article>
+
+            <article class="legal-section">
+                <h2>4. Acceptable Use</h2>
+                <ul>
+                    <li>No unlawful, fraudulent, or abusive behavior.</li>
+                    <li>No disruption of platform performance or security.</li>
+                    <li>No reverse engineering or unauthorized access attempts.</li>
+                </ul>
+            </article>
+
+            <article class="legal-section span-2">
+                <h2>5. Health Disclaimer</h2>
+                <p>Habitly is a wellness and habit-tracking platform, not a medical provider. Content is educational and informational only.</p>
+                <p>For diagnosis, treatment, emergencies, or medical decisions, consult a qualified healthcare professional.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>6. User Data & Content</h2>
+                <p>You retain ownership of the data you submit. You grant Habitly a limited license to process it for product functionality and support.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>7. Third-Party Services</h2>
+                <p>If you use Google or Apple sign-in, their terms and privacy rules also apply.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>8. Service Changes</h2>
+                <p>We may update, suspend, or discontinue features at any time. We do not guarantee uninterrupted service availability.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>9. Limitation of Liability</h2>
+                <p>To the extent permitted by law, Habitly is not liable for indirect, incidental, or consequential damages related to service usage.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>10. Termination</h2>
+                <p>We may suspend or terminate accounts that violate these Terms. You may stop using Habitly at any time.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>11. Updates to These Terms</h2>
+                <p>We may revise these Terms periodically. Continued usage after updates means you accept the revised version.</p>
+            </article>
+
+            <article class="legal-section span-2">
+                <h2>12. Contact</h2>
+                <p>Questions about these Terms can be sent to <strong>legal@habitly.com</strong>.</p>
+            </article>
+        </section>
+
+        <p class="legal-note">Need privacy details too? Visit <a href="privacy-policy.html">Privacy Policy</a>.</p>
+    </main>
+    <script>
+        (function () {
+            var canvas = document.getElementById('particleCanvas');
+            if (!canvas) return;
+
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            var particles = [];
+            var rafId = 0;
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                var targetCount = Math.floor((canvas.width * canvas.height) / 20000);
+                particles = Array.from({ length: targetCount }, function () {
+                    return {
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        vx: (Math.random() - 0.5) * 0.3,
+                        vy: (Math.random() - 0.5) * 0.3,
+                        radius: Math.random() * 2 + 1
+                    };
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                var dotColor = isDark ? 'rgba(129, 140, 248, 0.3)' : 'rgba(99, 102, 241, 0.2)';
+
+                particles.forEach(function (p) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = dotColor;
+                    ctx.fill();
+                });
+
+                particles.forEach(function (p1, i) {
+                    for (var j = i + 1; j < particles.length; j += 1) {
+                        var p2 = particles[j];
+                        var dx = p1.x - p2.x;
+                        var dy = p1.y - p2.y;
+                        var dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist >= 100) continue;
+                        var alpha = (isDark ? 0.1 : 0.08) * (1 - dist / 100);
+                        ctx.beginPath();
+                        ctx.strokeStyle = isDark
+                            ? 'rgba(129, 140, 248, ' + alpha + ')'
+                            : 'rgba(99, 102, 241, ' + alpha + ')';
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                });
+
+                rafId = window.requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            window.addEventListener('beforeunload', function () {
+                if (rafId) window.cancelAnimationFrame(rafId);
+            });
+
+            resize();
+            animate();
+        })();
+    </script>
+    <script>
+        (function () {
+            var legalPage = document.querySelector('.legal-page');
+            if (!legalPage) return;
+
+            var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var revealDelayMs = prefersReducedMotion ? 0 : 1800;
+
+            window.setTimeout(function () {
+                legalPage.classList.add('is-visible');
+            }, revealDelayMs);
+        })();
+    </script>
+</body>
+</html>

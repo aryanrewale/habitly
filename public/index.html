@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habitly - Transform Your Health Journey</title>
+    <link rel="stylesheet" href="landing.css?v=20260304a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Flag icons (uses ISO 3166-1 alpha-2 codes as classes, e.g. flag-icon-us) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/4.1.7/css/flag-icons.min.css">
+    <script>
+        // Paste your Google OAuth Web Client ID below to enable Google Sign-In.
+        // Example: window.HABITLY_GOOGLE_CLIENT_ID = "1234567890-abc123def456.apps.googleusercontent.com";
+        window.HABITLY_GOOGLE_CLIENT_ID = "";
+        // Apple Sign-In configuration.
+        // Example:
+        // window.HABITLY_APPLE_CLIENT_ID = "com.your.app.service";
+        // window.HABITLY_APPLE_REDIRECT_URI = "http://localhost:3000/";
+        window.HABITLY_APPLE_CLIENT_ID = "";
+        window.HABITLY_APPLE_REDIRECT_URI = "";
+    </script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js" async defer></script>
+</head>
+<body class="loading">
+    <div class="page-scroll-progress" aria-hidden="true">
+        <span id="pageScrollProgressFill" class="page-scroll-progress-fill"></span>
+    </div>
+
+    <div id="introOverlay" class="intro-overlay">
+        <video id="introVideo" autoplay muted playsinline>
+            <source src="Animation_Request_Fulfilled.mp4" type="video/mp4">
+        </video>
+    </div>
+    <canvas id="particleCanvas"></canvas>
+    
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="habitly_-removebg-preview.png" alt="Habitly">
+            </a>
+            <div class="nav-actions">
+                <button
+                    id="themeToggleBtn"
+                    class="theme-water-toggle"
+                    type="button"
+                    aria-label="Switch to dark mode"
+                    aria-pressed="false"
+                    title="Toggle theme"
+                >
+                    <span class="theme-water-icon theme-water-sun" aria-hidden="true"><i class="fas fa-sun"></i></span>
+                    <span class="theme-water-icon theme-water-moon" aria-hidden="true"><i class="fas fa-moon"></i></span>
+                    <span class="theme-water-thumb" aria-hidden="true">
+                        <span class="theme-water-glow"></span>
+                        <span class="theme-water-thumb-icon"><i class="fas fa-moon"></i></span>
+                    </span>
+                </button>
+                <button id="loginTriggerBtn" class="btn-glass btn-login-fluid" onclick="showLoginModal(event, this)">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </button>
+            </div>
+            <button class="menu-btn" id="menuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="loginFlowOverlay" class="login-flow-overlay" aria-hidden="true">
+        <div id="loginFlowPanel" class="login-flow-panel size-mock" role="dialog" aria-modal="true" aria-label="Authentication panel">
+            <div class="auth-head">
+                <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+                    <button id="authTabSignup" class="auth-tab is-active" type="button" role="tab" aria-selected="true">Sign up</button>
+                    <button id="authTabSignin" class="auth-tab" type="button" role="tab" aria-selected="false">Sign in</button>
+                </div>
+                <button type="button" class="login-flow-close auth-close" onclick="closeLoginModal()" aria-label="Close authentication panel">&times;</button>
+            </div>
+
+            <div id="authSignupPane" class="auth-pane is-active">
+                <h3>Create an account</h3>
+                <form id="authSignupForm" class="auth-form-grid">
+                    <div class="auth-row-two">
+                        <input id="signupFirstName" type="text" placeholder="Your name" required>
+                        <input id="signupLastName" type="text" placeholder="Last name" required>
+                    </div>
+                    <label class="auth-input-wrap">
+                        <span class="auth-input-icon"><i class="far fa-envelope"></i></span>
+                        <input id="signupEmail" type="email" placeholder="Enter your email" required>
+                    </label>
+                    <label class="auth-input-wrap auth-phone-wrap">
+                            <input id="signupCountryCode" type="hidden" value="+1">
+                            <div class="phone-prefix-wrap">
+                                <button id="phonePrefixBtn" type="button" class="phone-prefix" aria-haspopup="listbox" aria-expanded="false">
+                                    <span class="phone-flag" id="phoneFlag" aria-hidden="true">🇺🇸</span>
+                                    <span class="phone-code" id="phoneCode">+1</span>
+                                    <i class="fas fa-chevron-down prefix-arrow" aria-hidden="true"></i>
+                                </button>
+                                <div id="phoneSelect" class="phone-select" role="dialog" aria-hidden="true">
+                                    <div class="phone-select-header">
+                                        <input id="phoneSearch" class="phone-search" type="search" placeholder="Search your country code" aria-label="Search your country code">
+                                    </div>
+                                    <ul class="phone-select-list" role="listbox" aria-live="polite"></ul>
+                                    <p id="phoneSelectHint" class="phone-select-hint">Type a country name or dialing code</p>
+                                </div>
+                            </div>
+                            <input id="signupPhone" type="tel" placeholder="(775) 351-6501" required>
+                    </label>
+                    <label class="auth-input-wrap">
+                        <span class="auth-input-icon"><i class="fas fa-lock"></i></span>
+                        <input id="signupPassword" type="password" placeholder="Create password (min 8 chars)" minlength="8" required>
+                    </label>
+                    <button type="submit" class="auth-main-btn">Create an account</button>
+                </form>
+            </div>
+
+            <div id="authSigninPane" class="auth-pane">
+                <h3>Sign in to Habitly</h3>
+                <form id="authSigninForm" class="auth-form-grid">
+                    <label class="auth-input-wrap">
+                        <span class="auth-input-icon"><i class="far fa-envelope"></i></span>
+                        <input id="signinEmail" type="email" placeholder="Enter your email" required>
+                    </label>
+                    <input id="signinPassword" type="password" placeholder="Enter your password" required>
+                    <button type="submit" class="auth-main-btn">Sign in</button>
+                </form>
+            </div>
+
+            <div class="auth-separator"><span>OR SIGN IN WITH</span></div>
+            <div class="auth-social-row">
+                <button type="button" id="authGoogleBtn" class="auth-social-btn auth-google-btn" aria-label="Continue with Google">
+                    <svg class="google-logo" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.9-5.4 3.9-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.5 14.6 2.6 12 2.6 6.9 2.6 2.8 6.8 2.8 12s4.1 9.4 9.2 9.4c5.3 0 8.9-3.7 8.9-9 0-.6-.1-1.1-.2-1.6H12z"/>
+                        <path fill="#34A853" d="M3.8 7.5l3.2 2.3C7.8 8 9.7 6.6 12 6.6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.5 14.6 2.6 12 2.6c-3.5 0-6.6 2-8.2 4.9z"/>
+                        <path fill="#FBBC05" d="M12 21.4c2.5 0 4.6-.8 6.1-2.2l-2.8-2.3c-.8.5-1.8.8-3.3.8-2.5 0-4.6-1.7-5.3-4l-3.2 2.5c1.6 3 4.7 5.2 8.5 5.2z"/>
+                        <path fill="#4285F4" d="M21 12c0-.6-.1-1.1-.2-1.6H12v3.9h5.4c-.3 1.5-1.2 2.8-2.5 3.6l2.8 2.3c1.6-1.5 3.3-4.2 3.3-8.2z"/>
+                    </svg>
+                </button>
+                <button type="button" id="authAppleBtn" class="auth-social-btn auth-apple-btn" aria-label="Continue with Apple"><span class="social-mark apple" aria-hidden="true"><i class="fab fa-apple"></i></span></button>
+            </div>
+            <p class="auth-terms">By creating an account, you agree to our <a href="terms-of-service.html">Terms of Service</a></p>
+            <p class="auth-security-note">By continuing, your account is protected by Habitly Auth using scrypt and secure HttpOnly session cookies.</p>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">🚀 Track. Analyze. Transform.</div>
+                <h1 class="hero-title">
+                    Your Personal<br>
+                    <span class="gradient-text">Health Intelligence</span><br>
+                    Platform
+                </h1>
+                <p class="hero-desc">Transform daily habits into actionable insights. Track sleep, nutrition, fitness, and wellness metrics with AI-powered analytics.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary btn-lg" id="ctaHero">Start Free Trial</button>
+                    <button class="btn-secondary btn-lg" id="watchDemoBtn">Watch Demo</button>
+                </div>
+                <div class="hero-stats">
+                    <div><strong>1,200+</strong> Active Users</div>
+                    <div><strong>4.9/5</strong> Rating</div>
+                    <div><strong>50K+</strong> Habits Tracked</div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="screen-header">
+                            <div class="time">9:41</div>
+                            <div class="status-icons">
+                                <i class="fas fa-signal"></i>
+                                <i class="fas fa-wifi"></i>
+                                <i class="fas fa-battery-full"></i>
+                            </div>
+                        </div>
+                        <div class="screen-content">
+                            <div class="welcome-text">Good Morning! 👋</div>
+                            <div class="health-score">
+                                <div class="score-circle">
+                                    <svg viewBox="0 0 120 120">
+                                        <circle cx="60" cy="60" r="54" class="circle-bg"/>
+                                        <circle cx="60" cy="60" r="54" class="circle-fill" style="--percent: 85"/>
+                                    </svg>
+                                    <div class="score-text">
+                                        <strong>85</strong>
+                                        <span>Health Score</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="quick-metrics">
+                                <div class="metric"><i class="fas fa-bed"></i> 7.5h</div>
+                                <div class="metric"><i class="fas fa-droplet"></i> 8/8</div>
+                                <div class="metric"><i class="fas fa-fire"></i> 2.4k</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-elements">
+                    <div class="float-card card-1">
+                        <i class="fas fa-trophy"></i>
+                        <span>14 Day Streak!</span>
+                    </div>
+                    <div class="float-card card-2">
+                        <i class="fas fa-chart-line"></i>
+                        <span>+15% This Week</span>
+                    </div>
+                    <div class="float-card card-3">
+                        <i class="fas fa-heart"></i>
+                        <span>Goal Achieved</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function(){
+            const btn = document.getElementById('phonePrefixBtn');
+            const menu = document.getElementById('phoneSelect');
+            const flag = document.getElementById('phoneFlag');
+            const code = document.getElementById('phoneCode');
+            const hidden = document.getElementById('signupCountryCode');
+
+            if(!btn || !menu) return;
+
+            function isoToFlag(iso) {
+                return (iso || '')
+                    .toUpperCase()
+                    .replace(/./g, char => String.fromCodePoint(127397 + char.charCodeAt()));
+            }
+
+            // Minimal country dataset (ISO2, name, dial)
+            const COUNTRIES = [
+                {iso:'us',name:'United States',dial:'+1'},
+                {iso:'ca',name:'Canada',dial:'+1'},
+                {iso:'gb',name:'United Kingdom',dial:'+44'},
+                {iso:'au',name:'Australia',dial:'+61'},
+                {iso:'in',name:'India',dial:'+91'},
+                {iso:'af',name:'Afghanistan',dial:'+93'},
+                {iso:'al',name:'Albania',dial:'+355'},
+                {iso:'dz',name:'Algeria',dial:'+213'},
+                {iso:'ad',name:'Andorra',dial:'+376'},
+                {iso:'ao',name:'Angola',dial:'+244'},
+                {iso:'ar',name:'Argentina',dial:'+54'},
+                {iso:'am',name:'Armenia',dial:'+374'},
+                {iso:'at',name:'Austria',dial:'+43'},
+                {iso:'az',name:'Azerbaijan',dial:'+994'},
+                {iso:'bh',name:'Bahrain',dial:'+973'},
+                {iso:'bd',name:'Bangladesh',dial:'+880'},
+                {iso:'by',name:'Belarus',dial:'+375'},
+                {iso:'be',name:'Belgium',dial:'+32'},
+                {iso:'bz',name:'Belize',dial:'+501'},
+                {iso:'bj',name:'Benin',dial:'+229'},
+                {iso:'bt',name:'Bhutan',dial:'+975'},
+                {iso:'bo',name:'Bolivia',dial:'+591'},
+                {iso:'ba',name:'Bosnia & Herzegovina',dial:'+387'},
+                {iso:'bw',name:'Botswana',dial:'+267'},
+                {iso:'br',name:'Brazil',dial:'+55'},
+                {iso:'bn',name:'Brunei',dial:'+673'},
+                {iso:'bg',name:'Bulgaria',dial:'+359'},
+                {iso:'bf',name:'Burkina Faso',dial:'+226'},
+                {iso:'bi',name:'Burundi',dial:'+257'},
+                {iso:'kh',name:'Cambodia',dial:'+855'},
+                {iso:'cm',name:'Cameroon',dial:'+237'},
+                {iso:'cv',name:'Cape Verde',dial:'+238'},
+                {iso:'cf',name:'Central African Republic',dial:'+236'},
+                {iso:'td',name:'Chad',dial:'+235'},
+                {iso:'cl',name:'Chile',dial:'+56'},
+                {iso:'cn',name:'China',dial:'+86'},
+                {iso:'co',name:'Colombia',dial:'+57'},
+                {iso:'cg',name:'Congo',dial:'+242'},
+                {iso:'cr',name:'Costa Rica',dial:'+506'},
+                {iso:'hr',name:'Croatia',dial:'+385'},
+                {iso:'cu',name:'Cuba',dial:'+53'},
+                {iso:'cy',name:'Cyprus',dial:'+357'},
+                {iso:'cz',name:'Czech Republic',dial:'+420'},
+                {iso:'dk',name:'Denmark',dial:'+45'},
+                {iso:'do',name:'Dominican Republic',dial:'+1'},
+                {iso:'ec',name:'Ecuador',dial:'+593'},
+                {iso:'eg',name:'Egypt',dial:'+20'},
+                {iso:'sv',name:'El Salvador',dial:'+503'},
+                {iso:'ee',name:'Estonia',dial:'+372'},
+                {iso:'et',name:'Ethiopia',dial:'+251'},
+                {iso:'fi',name:'Finland',dial:'+358'},
+                {iso:'fr',name:'France',dial:'+33'},
+                {iso:'de',name:'Germany',dial:'+49'},
+                {iso:'gh',name:'Ghana',dial:'+233'},
+                {iso:'gr',name:'Greece',dial:'+30'},
+                {iso:'gt',name:'Guatemala',dial:'+502'},
+                {iso:'gn',name:'Guinea',dial:'+224'},
+                {iso:'ht',name:'Haiti',dial:'+509'},
+                {iso:'hn',name:'Honduras',dial:'+504'},
+                {iso:'hk',name:'Hong Kong',dial:'+852'},
+                {iso:'hu',name:'Hungary',dial:'+36'},
+                {iso:'is',name:'Iceland',dial:'+354'},
+                {iso:'id',name:'Indonesia',dial:'+62'},
+                {iso:'ir',name:'Iran',dial:'+98'},
+                {iso:'iq',name:'Iraq',dial:'+964'},
+                {iso:'ie',name:'Ireland',dial:'+353'},
+                {iso:'il',name:'Israel',dial:'+972'},
+                {iso:'it',name:'Italy',dial:'+39'},
+                {iso:'jm',name:'Jamaica',dial:'+1'},
+                {iso:'jp',name:'Japan',dial:'+81'},
+                {iso:'jo',name:'Jordan',dial:'+962'},
+                {iso:'kz',name:'Kazakhstan',dial:'+7'},
+                {iso:'ke',name:'Kenya',dial:'+254'},
+                {iso:'kr',name:'South Korea',dial:'+82'},
+                {iso:'kw',name:'Kuwait',dial:'+965'},
+                {iso:'kg',name:'Kyrgyzstan',dial:'+996'},
+                {iso:'la',name:'Laos',dial:'+856'},
+                {iso:'lv',name:'Latvia',dial:'+371'},
+                {iso:'lb',name:'Lebanon',dial:'+961'},
+                {iso:'lr',name:'Liberia',dial:'+231'},
+                {iso:'ly',name:'Libya',dial:'+218'},
+                {iso:'lt',name:'Lithuania',dial:'+370'},
+                {iso:'lu',name:'Luxembourg',dial:'+352'},
+                {iso:'mk',name:'North Macedonia',dial:'+389'},
+                {iso:'mg',name:'Madagascar',dial:'+261'},
+                {iso:'mw',name:'Malawi',dial:'+265'},
+                {iso:'my',name:'Malaysia',dial:'+60'},
+                {iso:'mv',name:'Maldives',dial:'+960'},
+                {iso:'ml',name:'Mali',dial:'+223'},
+                {iso:'mt',name:'Malta',dial:'+356'},
+                {iso:'mr',name:'Mauritania',dial:'+222'},
+                {iso:'mu',name:'Mauritius',dial:'+230'},
+                {iso:'mx',name:'Mexico',dial:'+52'},
+                {iso:'md',name:'Moldova',dial:'+373'},
+                {iso:'mc',name:'Monaco',dial:'+377'},
+                {iso:'mn',name:'Mongolia',dial:'+976'},
+                {iso:'me',name:'Montenegro',dial:'+382'},
+                {iso:'ma',name:'Morocco',dial:'+212'},
+                {iso:'mz',name:'Mozambique',dial:'+258'},
+                {iso:'mm',name:'Myanmar',dial:'+95'},
+                {iso:'na',name:'Namibia',dial:'+264'},
+                {iso:'np',name:'Nepal',dial:'+977'},
+                {iso:'nl',name:'Netherlands',dial:'+31'},
+                {iso:'nz',name:'New Zealand',dial:'+64'},
+                {iso:'ni',name:'Nicaragua',dial:'+505'},
+                {iso:'ng',name:'Nigeria',dial:'+234'},
+                {iso:'no',name:'Norway',dial:'+47'},
+                {iso:'om',name:'Oman',dial:'+968'},
+                {iso:'pk',name:'Pakistan',dial:'+92'},
+                {iso:'pa',name:'Panama',dial:'+507'},
+                {iso:'pe',name:'Peru',dial:'+51'},
+                {iso:'ph',name:'Philippines',dial:'+63'},
+                {iso:'pl',name:'Poland',dial:'+48'},
+                {iso:'pt',name:'Portugal',dial:'+351'},
+                {iso:'pr',name:'Puerto Rico',dial:'+1'},
+                {iso:'ro',name:'Romania',dial:'+40'},
+                {iso:'ru',name:'Russia',dial:'+7'},
+                {iso:'rw',name:'Rwanda',dial:'+250'},
+                {iso:'sa',name:'Saudi Arabia',dial:'+966'},
+                {iso:'sn',name:'Senegal',dial:'+221'},
+                {iso:'rs',name:'Serbia',dial:'+381'},
+                {iso:'sg',name:'Singapore',dial:'+65'},
+                {iso:'sk',name:'Slovakia',dial:'+421'},
+                {iso:'si',name:'Slovenia',dial:'+386'},
+                {iso:'za',name:'South Africa',dial:'+27'},
+                {iso:'es',name:'Spain',dial:'+34'},
+                {iso:'lk',name:'Sri Lanka',dial:'+94'},
+                {iso:'se',name:'Sweden',dial:'+46'},
+                {iso:'ch',name:'Switzerland',dial:'+41'},
+                {iso:'tw',name:'Taiwan',dial:'+886'},
+                {iso:'tz',name:'Tanzania',dial:'+255'},
+                {iso:'th',name:'Thailand',dial:'+66'},
+                {iso:'tn',name:'Tunisia',dial:'+216'},
+                {iso:'tr',name:'Turkey',dial:'+90'},
+                {iso:'ua',name:'Ukraine',dial:'+380'},
+                {iso:'ae',name:'United Arab Emirates',dial:'+971'},
+                {iso:'uy',name:'Uruguay',dial:'+598'},
+                {iso:'uz',name:'Uzbekistan',dial:'+998'},
+                {iso:'ve',name:'Venezuela',dial:'+58'},
+                {iso:'vn',name:'Vietnam',dial:'+84'},
+                {iso:'ye',name:'Yemen',dial:'+967'},
+                {iso:'zm',name:'Zambia',dial:'+260'},
+                {iso:'zw',name:'Zimbabwe',dial:'+263'}
+            ];
+
+            // populate menu into .phone-select-list
+            const listEl = menu.querySelector('.phone-select-list');
+            const hintEl = menu.querySelector('#phoneSelectHint');
+            function renderList(items){
+                listEl.innerHTML = '';
+                if(!items.length) return;
+                items.forEach(function(c){
+                    const li = document.createElement('li');
+                    li.setAttribute('role','option');
+                    li.setAttribute('data-code', c.dial);
+                    li.setAttribute('data-iso', c.iso);
+                    li.tabIndex = 0;
+                    li.innerHTML = '<span class="phone-flag" aria-hidden="true">'+isoToFlag(c.iso)+'</span><span class="country-name">'+c.name+'</span><span class="country-dial">'+c.dial+'</span>';
+                    listEl.appendChild(li);
+                });
+            }
+
+            // set initial values
+            const initial = COUNTRIES[0];
+            if(code) code.textContent = initial.dial;
+            if(hidden) hidden.value = initial.dial;
+            if(flag) flag.textContent = isoToFlag(initial.iso);
+
+            // Search-first UX: keep list hidden until user types.
+            renderList([]);
+
+            function closeMenu(){
+                menu.setAttribute('aria-hidden','true');
+                btn.setAttribute('aria-expanded','false');
+                menu.classList.remove('open');
+            }
+
+            const search = menu.querySelector('#phoneSearch');
+            btn.addEventListener('click', function(e){
+                const open = menu.getAttribute('aria-hidden') === 'false';
+                if(open) closeMenu(); else {
+                    menu.setAttribute('aria-hidden','false');
+                    btn.setAttribute('aria-expanded','true');
+                    menu.classList.add('open');
+                    if(hintEl) hintEl.textContent = 'Type a country name or dialing code';
+                    renderList([]);
+                    // focus search for quick typing
+                    if(search) setTimeout(()=>search.focus(), 60);
+                }
+            });
+
+            // click on list item
+            function selectCountryFromItem(item){
+                if(!item) return;
+                const newCode = item.getAttribute('data-code');
+                const newIso = item.getAttribute('data-iso');
+                if(code) code.textContent = newCode;
+                if(flag) flag.textContent = isoToFlag(newIso);
+                if(hidden) hidden.value = newCode;
+                if(search) search.value = '';
+                closeMenu();
+            }
+
+            listEl.addEventListener('click', function(e){
+                const li = e.target.closest('li[data-code]');
+                if(!li) return;
+                selectCountryFromItem(li);
+            });
+
+            // extra safety for some browsers/devices where click can be inconsistent
+            listEl.addEventListener('pointerup', function(e){
+                const li = e.target.closest('li[data-code]');
+                if(!li) return;
+                selectCountryFromItem(li);
+            });
+
+            // keyboard select
+            listEl.addEventListener('keydown', function(e){
+                if(e.key === 'Enter' || e.key === ' ') {
+                    const li = document.activeElement.closest('li');
+                    if(!li) return;
+                    selectCountryFromItem(li);
+                }
+            });
+
+            // search/filter
+            if(search){
+                search.addEventListener('input', function(){
+                    const q = (search.value||'').trim().toLowerCase();
+                    if(!q) { 
+                        if(hintEl) hintEl.textContent = 'Type a country name or dialing code';
+                        renderList([]);
+                        return; 
+                    }
+                    const filtered = COUNTRIES.filter(c=> c.name.toLowerCase().includes(q) || c.dial.includes(q) || c.iso.includes(q));
+                    if(hintEl) hintEl.textContent = filtered.length ? '' : 'No matching country';
+                    renderList(filtered);
+                });
+            }
+
+            document.addEventListener('click', function(e){
+                if(!btn.contains(e.target) && !menu.contains(e.target)) closeMenu();
+            });
+        })();
+    </script>
+
+    <section id="workflow" class="workflow">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">How It Works</span>
+                <h2>Start Tracking in 3 Simple Steps</h2>
+                <p>Get started in under 2 minutes</p>
+            </div>
+            <div class="workflow-container">
+                <div class="workflow-line"></div>
+                <div class="workflow-item">
+                    <div class="workflow-visual">
+                        <div class="workflow-mockup mockup-1">
+                            <div class="mockup-header">
+                                <div class="dots"><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="mockup-content">
+                                <div class="form-field"></div>
+                                <div class="form-field short"></div>
+                                <div class="form-field"></div>
+                                <div class="form-button"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="workflow-content">
+                        <div class="step-badge">Step 1</div>
+                        <h3>Create Your Profile</h3>
+                        <p>Enter basic information like height, weight, and age. Set your health goals and preferences in seconds.</p>
+                        <div class="workflow-features">
+                            <span><i class="fas fa-check"></i> Quick setup</span>
+                            <span><i class="fas fa-check"></i> No credit card</span>
+                            <span><i class="fas fa-check"></i> Secure data</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-item reverse">
+                    <div class="workflow-visual">
+                        <div class="workflow-mockup mockup-2">
+                            <div class="mockup-header">
+                                <div class="dots"><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="mockup-content">
+                                <div class="stat-card">
+                                    <div class="stat-icon"></div>
+                                    <div class="stat-bar"></div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon"></div>
+                                    <div class="stat-bar"></div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon"></div>
+                                    <div class="stat-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="workflow-content">
+                        <div class="step-badge">Step 2</div>
+                        <h3>Track Your Daily Habits</h3>
+                        <p>Log sleep, water intake, meals, and physical activities. Takes less than 30 seconds each day.</p>
+                        <div class="workflow-features">
+                            <span><i class="fas fa-check"></i> Simple logging</span>
+                            <span><i class="fas fa-check"></i> Daily reminders</span>
+                            <span><i class="fas fa-check"></i> Quick entry</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-item">
+                    <div class="workflow-visual">
+                        <div class="workflow-mockup mockup-3">
+                            <div class="mockup-header">
+                                <div class="dots"><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="mockup-content">
+                                <div class="chart-area">
+                                    <div class="chart-bars">
+                                        <span style="height: 40%"></span>
+                                        <span style="height: 65%"></span>
+                                        <span style="height: 55%"></span>
+                                        <span style="height: 80%"></span>
+                                        <span style="height: 70%"></span>
+                                        <span style="height: 90%"></span>
+                                    </div>
+                                </div>
+                                <div class="insight-badge">+15% This Week</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="workflow-content">
+                        <div class="step-badge">Step 3</div>
+                        <h3>Get Actionable Insights</h3>
+                        <p>View detailed analytics, track progress, and receive personalized recommendations to improve your health.</p>
+                        <div class="workflow-features">
+                            <span><i class="fas fa-check"></i> Visual charts</span>
+                            <span><i class="fas fa-check"></i> Weekly reports</span>
+                            <span><i class="fas fa-check"></i> Smart tips</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Features</span>
+                <h2>Everything You Need to Succeed</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Smart Dashboard</h3>
+                    <p>Unified view of all your health metrics with real-time updates and insights</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI Analytics</h3>
+                    <p>Get personalized recommendations based on your habits and patterns</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                    <h3>Smart Reminders</h3>
+                    <p>Never miss a log with intelligent notifications that adapt to your routine</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                    <h3>Goal Tracking</h3>
+                    <p>Set targets and track progress with visual charts and milestone celebrations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-moon"></i></div>
+                    <h3>Sleep Analysis</h3>
+                    <p>Track sleep patterns and get insights to improve your rest quality</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Nutrition Tracking</h3>
+                    <p>Log meals and monitor calorie intake with easy-to-use food diary</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Why Choose Habitly</span>
+                <h2>Built for Your Success</h2>
+                <p>Everything you need to transform your health journey</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Privacy First</h3>
+                    <p>Your health data is stored locally and encrypted. We never share or sell your personal information.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Local data storage</li>
+                        <li><i class="fas fa-check"></i> End-to-end encryption</li>
+                        <li><i class="fas fa-check"></i> No third-party sharing</li>
+                    </ul>
+                </div>
+                <div class="price-card featured">
+                    <div class="popular-badge">Core Feature</div>
+                    <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>100% Free Forever</h3>
+                    <p>Access all features without any cost. No hidden fees, no premium tiers, just pure health tracking.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Unlimited tracking</li>
+                        <li><i class="fas fa-check"></i> Full analytics access</li>
+                        <li><i class="fas fa-check"></i> All features included</li>
+                        <li><i class="fas fa-check"></i> No credit card needed</li>
+                    </ul>
+                </div>
+                <div class="price-card">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Smart Insights</h3>
+                    <p>Get personalized recommendations and detailed analytics to understand your health patterns better.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> BMI calculations</li>
+                        <li><i class="fas fa-check"></i> Weekly trends</li>
+                        <li><i class="fas fa-check"></i> Consistency tracking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Transform Your Health?</h2>
+            <p>Join 1,200+ users who are already tracking their way to better health</p>
+            <button class="btn-primary btn-lg" id="ctaBottom">Start Your Free Trial</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <img src="habitly_-removebg-preview.png" alt="Habitly">
+                    </div>
+                    <p>Your personal health intelligence platform</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#workflow">How It Works</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="privacy-policy.html">Privacy</a>
+                    <a href="terms-of-service.html">Terms</a>
+                    <a href="contact-us.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Habitly. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeLoginModal()">&times;</span>
+            <h2>Welcome Back</h2>
+            <form id="loginForm">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Login</button>
+                <p class="modal-footer">Don't have an account? <a href="#" onclick="showSignupModal(event, this)">Sign up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeSignupModal()">&times;</span>
+            <h2>Create Account</h2>
+            <form id="signupForm">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Create Account</button>
+                <p class="modal-footer">Already have an account? <a href="#" onclick="showLoginModal(event, this)">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="demoModal" class="modal demo-modal" aria-hidden="true">
+        <div class="modal-content demo-modal-content">
+            <button type="button" class="modal-close demo-close" onclick="closeDemoModal()" aria-label="Close demo">&times;</button>
+            <div class="demo-head">
+                <h2>🚀 Habitly - Complete App Overview</h2>
+                <p>Everything you need to know about your personal health intelligence platform</p>
+            </div>
+            <div class="demo-features">
+                <div class="demo-section">
+                    <h3><i class="fas fa-tachometer-alt"></i> Smart Dashboard</h3>
+                    <p>Your health command center with real-time insights</p>
+                    <ul>
+                        <li>📊 Real-time performance score (0-100%)</li>
+                        <li>🍽️ Daily calorie & protein tracking with targets</li>
+                        <li>💧 Water intake monitoring (8 glasses/day goal)</li>
+                        <li>💪 Workout status & active streak counter</li>
+                        <li>📈 Weekly averages & trend analysis</li>
+                        <li>🤖 AI-powered insights & smart recommendations</li>
+                        <li>⚡ Real-time updates across all sections</li>
+                    </ul>
+                </div>
+                <div class="demo-section">
+                    <h3><i class="fas fa-utensils"></i> Comprehensive Meal Tracking</h3>
+                    <p>Track every bite with detailed nutritional analysis</p>
+                    <ul>
+                        <li>🥞 Log breakfast, lunch, dinner & snacks separately</li>
+                        <li>📋 Detailed macro breakdown (calories, protein, carbs, fats, fiber)</li>
+                        <li>🎯 Smart meal suggestions based on current intake</li>
+                        <li>🚦 Color-coded recommendations (green/yellow/red system)</li>
+                        <li>📊 Daily summary with visual progress bars</li>
+                        <li>⭐ Favorite foods & reusable meal templates</li>
+                        <li>🔄 Cross-section data sync for real-time updates</li>
+                    </ul>
+                </div>
+                <div class="demo-section">
+                    <h3><i class="fas fa-dumbbell"></i> Advanced Workout Logging</h3>
+                    <p>Track every workout with comprehensive details</p>
+                    <ul>
+                        <li>🏃 5 categories: Cardio, Strength, Yoga, HIIT, Sports</li>
+                        <li>⏱️ Track duration, intensity levels & calories burned</li>
+                        <li>📍 Location tracking (gym, home, outdoor)</li>
+                        <li>🎯 Weekly goal progress (customizable target)</li>
+                        <li>🔥 Streak tracking for workout consistency</li>
+                        <li>📝 Exercise notes & detailed workout history</li>
+                        <li>📈 Performance analytics & improvement tracking</li>
+                    </ul>
+                </div>
+                <div class="demo-section">
+                    <h3><i class="fas fa-chart-line"></i> Body Progress Tracking</h3>
+                    <p>Monitor your physical transformation over time</p>
+                    <ul>
+                        <li>⚖️ Body measurements: weight, chest, waist, hips</li>
+                        <li>📏 Body fat percentage monitoring</li>
+                        <li>📊 Change indicators (↑/↓) vs previous measurements</li>
+                        <li>🎯 Goal progress visualization (Lean Cut/Bulk/Maintain)</li>
+                        <li>🧮 Automatic BMI calculation & tracking</li>
+                        <li>📱 Visual progress cards with trend analysis</li>
+                        <li>📅 Historical data with date-based comparisons</li>
+                    </ul>
+                </div>
+                <div class="demo-section">
+                    <h3><i class="fas fa-chart-bar"></i> Intelligent Weekly Reports</h3>
+                    <p>Comprehensive analytics with actionable insights</p>
+                    <ul>
+                        <li>📊 Weekly performance analytics dashboard</li>
+                        <li>🍽️ Average daily calories & protein intake analysis</li>
+                        <li>💪 Total workout minutes & calories burned</li>
+                        <li>🏆 Most frequent workout type identification</li>
+                        <li>⚖️ Weight change tracking with trends</li>
+                        <li>🧠 Personalized insights & behavior pattern detection</li>
+                        <li>📈 Weekly alignment score (protein + calorie + workout)</li>
+                    </ul>
+                </div>
+                <div class="demo-section">
+                    <h3><i class="fas fa-user-circle"></i> Smart Profile Management</h3>
+                    <p>Personalized settings that drive intelligent recommendations</p>
+                    <ul>
+                        <li>👤 Complete profile: age, height, weight, gender</li>
+                        <li>🎯 Fitness goals: Lean Cut, Bulk, Maintain</li>
+                        <li>🏃 Activity levels: Sedentary to Very Active</li>
+                        <li>🧮 Automatic BMI & macro calculation (Harris-Benedict)</li>
+                        <li>📊 Profile completion tracking (8 key fields)</li>
+                        <li>🎛️ Custom calorie & protein target override</li>
+                        <li>📸 Profile image upload with crop functionality</li>
+                    </ul>
+                </div>
+                <div class="demo-section">
+                    <h3><i class="fas fa-brain"></i> AI Intelligence & Coaching</h3>
+                    <p>Personalized AI coach powered by Google Gemini</p>
+                    <ul>
+                        <li>🤖 Google Gemini AI integration for smart coaching</li>
+                        <li>💬 Personalized health coaching & guidance</li>
+                        <li>🔍 Behavior pattern detection (weekend drops, Monday skips)</li>
+                        <li>💡 Smart meal & workout suggestions</li>
+                        <li>📊 Weekly alignment scoring system</li>
+                        <li>🎯 Context-aware recommendations based on performance</li>
+                        <li>📱 Real-time chatbot for instant health advice</li>
+                    </ul>
+                </div>
+                <div class="demo-section">
+                    <h3><i class="fas fa-cog"></i> Technical Excellence</h3>
+                    <p>Modern web app with premium user experience</p>
+                    <ul>
+                        <li>⚡ Real-time data synchronization across all sections</li>
+                        <li>💎 Glassmorphism UI with beautiful water animations</li>
+                        <li>🌙 Dark/Light theme support with smooth transitions</li>
+                        <li>📱 Fully responsive design (mobile-first approach)</li>
+                        <li>🔐 Secure session-based authentication with rate limiting</li>
+                        <li>💾 Local data storage with complete privacy focus</li>
+                        <li>🚀 No hardcoded data - everything calculated dynamically</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="demo-cta">
+                <button class="btn-primary btn-lg" onclick="closeDemoModal(); showLoginModal(event, this);">🚀 Start Your Health Journey</button>
+                <p>Join 1,200+ users already transforming their health with Habitly</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-scrollbar" aria-hidden="true">
+        <div class="custom-scrollbar-thumb"></div>
+    </div>
+
+    <div class="scroll-progress-indicator" aria-hidden="true">
+        <span class="scroll-progress-line"></span>
+        <span class="scroll-progress-dot"></span>
+    </div>
+
+    <nav class="section-nav-dots" aria-label="Section navigation"></nav>
+
+    <!-- Cookies Notification -->
+    <div id="cookiesNotification" class="cookies-notification">
+        <div class="cookies-content">
+            <i class="fas fa-cookie-bite"></i>
+            <span>We use cookies to enhance your experience. By continuing, you agree to our <a href="privacy-policy.html">Privacy Policy</a>.</span>
+        </div>
+        <div class="cookies-actions">
+            <button class="cookies-btn cookies-accept" onclick="acceptCookies()">Accept</button>
+            <button class="cookies-btn cookies-decline" onclick="declineCookies()">Decline</button>
+        </div>
+    </div>
+
+    <script src="landing.js?v=20260304a"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+{
+  "profile": {
+    "height": 175,
+    "weight": 70,
+    "age": 25,
+    "gender": "male",
+    "fullName": "Aryan Rewale",
+    "activityLevel": "moderate",
+    "goal": "cut",
+    "calorieTarget": 2000,
+    "proteinTarget": 150,
+    "workoutGoal": 5
+  },
+  "meals": [
+    {
+      "type": "lunch",
+      "name": "Chicken breast with rice",
+      "calories": 450,
+      "protein": 35,
+      "carbs": 40,
+      "fats": 12,
+      "quantity": "200g chicken, 100g rice",
+      "id": 1772411407276,
+      "date": "2026-03-04"
+    },
+    {
+      "type": "snacks",
+      "name": "Greek yogurt",
+      "calories": 150,
+      "protein": 15,
+      "carbs": 12,
+      "fats": 5,
+      "quantity": "1 cup",
+      "id": 1772411407277,
+      "date": "2026-03-04"
+    }
+  ],
+  "favoriteFoods": [],
+  "reusableMeals": [],
+  "workouts": [
+    {
+      "type": "cardio",
+      "name": "Morning Run",
+      "duration": 30,
+      "caloriesBurned": 300,
+      "intensity": "medium",
+      "location": "outdoor",
+      "notes": "Great morning run in the park",
+      "id": 1772575576487,
+      "date": "2026-03-04",
+      "sets": 0,
+      "reps": 0,
+      "weight": 0,
+      "volume": 0
+    },
+    {
+      "type": "strength",
+      "name": "Push-ups",
+      "duration": 15,
+      "caloriesBurned": 80,
+      "intensity": "high",
+      "location": "home",
+      "notes": "3 sets of 15 reps",
+      "id": 1772575576488,
+      "date": "2026-03-04",
+      "sets": 3,
+      "reps": 15,
+      "weight": 0,
+      "volume": 45
+    },
+    {
+      "type": "cardio",
+      "name": "run",
+      "duration": 90,
+      "caloriesBurned": 1600,
+      "intensity": "medium",
+      "location": "gym",
+      "notes": "",
+      "id": 1772594934413,
+      "date": "2026-03-04",
+      "sets": 0,
+      "reps": 0,
+      "weight": 0,
+      "volume": 0
+    }
+  ],
+  "progress": [
+    {
+      "weight": null,
+      "chest": null,
+      "waist": null,
+      "hips": null,
+      "id": 1772411440083,
+      "date": "2026-03-02"
+    },
+    {
+      "weight": null,
+      "chest": 34,
+      "waist": 32,
+      "hips": 38,
+      "id": 1772411582800,
+      "date": "2026-03-02"
+    },
+    {
+      "weight": 71,
+      "bodyfat": 5,
+      "chest": 32,
+      "waist": 32,
+      "hips": 36,
+      "id": 1772556835898,
+      "date": "2026-03-03"
+    },
+    {
+      "weight": 90,
+      "bodyfat": 10,
+      "chest": 38,
+      "waist": 36,
+      "hips": 38,
+      "id": 1772575630282,
+      "date": "2026-03-03"
+    }
+  ],
+  "goals": {},
+  "water": [
+    {
+      "glasses": 1,
+      "date": "2026-03-04",
+      "time": "2026-03-04T08:00:00.000Z"
+    },
+    {
+      "glasses": 1,
+      "date": "2026-03-04",
+      "time": "2026-03-04T10:00:00.000Z"
+    },
+    {
+      "glasses": 1,
+      "date": "2026-03-04",
+      "time": "2026-03-04T12:00:00.000Z"
+    },
+    {
+      "glasses": 1,
+      "date": "2026-03-04",
+      "time": "2026-03-04T14:00:00.000Z"
+    },
+    {
+      "glasses": 1,
+      "date": "2026-03-03",
+      "time": "2026-03-03T23:52:16.938Z"
+    },
+    {
+      "glasses": 2,
+      "date": "2026-03-03",
+      "time": "2026-03-03T23:52:18.315Z"
+    },
+    {
+      "glasses": 1,
+      "date": "2026-03-03",
+      "time": "2026-03-03T23:52:19.314Z"
+    },
+    {
+      "glasses": 1,
+      "date": "2026-03-03",
+      "time": "2026-03-03T23:52:19.900Z"
+    },
+    {
+      "glasses": 1,
+      "date": "2026-03-03",
+      "time": "2026-03-03T23:52:20.498Z"
+    },
+    {
+      "glasses": 1,
+      "date": "2026-03-03",
+      "time": "2026-03-03T23:52:21.051Z"
+    },
+    {
+      "glasses": 1,
+      "date": "2026-03-03",
+      "time": "2026-03-03T23:52:21.718Z"
+    },
+    {
+      "glasses": 1,
+      "date": "2026-03-03",
+      "time": "2026-03-03T23:52:22.296Z"
+    },
+    {
+      "glasses": 1,
+      "date": "2026-03-04",
+      "time": "2026-03-04T03:28:07.479Z"
+    },
+    {
+      "glasses": 2,
+      "date": "2026-03-04",
+      "time": "2026-03-04T03:28:11.557Z"
+    }
+  ],
+  "sleep": []
+}

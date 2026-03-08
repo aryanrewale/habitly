@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habitly - Dashboard</title>
+    <link rel="stylesheet" href="app-clean.css?v=20260304at">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <div class="custom-scrollbar app-custom-scrollbar" aria-hidden="true">
+        <div id="appCustomScrollbarThumb" class="custom-scrollbar-thumb"></div>
+    </div>
+
+    <!-- Top Left Logo -->
+    <div class="logo-box" onclick="showSection('dashboard')" title="Habitly">
+        <img class="logo-box-img" src="Screenshot_2026-03-04_001844-removebg-preview.png" alt="Habitly logo">
+    </div>
+
+    <div class="top-side-actions">
+        <button
+            id="themeToggleBtnClean"
+            class="theme-water-toggle"
+            type="button"
+            onclick="toggleThemeClean()"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+            title="Toggle theme"
+        >
+            <span class="theme-water-icon theme-water-sun" aria-hidden="true"><i class="fas fa-sun"></i></span>
+            <span class="theme-water-icon theme-water-moon" aria-hidden="true"><i class="fas fa-moon"></i></span>
+            <span class="theme-water-thumb" aria-hidden="true">
+                <span class="theme-water-glow"></span>
+                <span class="theme-water-thumb-icon"><i class="fas fa-moon"></i></span>
+            </span>
+        </button>
+        <button class="profile-fab" onclick="toggleProfileDropdown()" title="Profile">
+            <div class="profile-fab-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+        </button>
+    </div>
+
+    <!-- Top Glass Navbar -->
+    <div class="top-nav">
+        <div class="nav-pill">
+            <div class="nav-slider" id="navSlider"></div>
+            <span class="nav-tab active" data-section="dashboard" onclick="showSection('dashboard')">Home</span>
+            <span class="nav-tab" data-section="meals" onclick="showSection('meals')">Meals</span>
+            <span class="nav-tab" data-section="workouts" onclick="showSection('workouts')">Workouts</span>
+            <span class="nav-tab" data-section="progress" onclick="showSection('progress')">Progress</span>
+            <span class="nav-tab" data-section="reports" onclick="showSection('reports')">Reports</span>
+            <span class="nav-tab" data-section="history" onclick="showSection('history')">History</span>
+        </div>
+    </div>
+
+    <!-- Floating Profile Dropdown Panel -->
+    <div class="profile-dropdown-panel" id="profileDropdownPanel">
+        <div class="profile-dropdown-content">
+            <div class="profile-dropdown-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-dropdown-name" id="dropdown-name">User</div>
+            <div class="profile-dropdown-email" id="dropdown-email">email@example.com</div>
+        </div>
+        <div class="profile-dropdown-actions">
+            <button class="profile-action-btn" onclick="showSection('profile'); toggleProfileDropdown();">
+                <i class="fas fa-user-circle"></i>
+                My Profile
+            </button>
+            <button class="profile-action-btn logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <!-- Hero -->
+            <div class="hero">
+                <div>
+                    <h1>Welcome back, <span id="hero-name">User</span> 👋</h1>
+                    <p>Let's stay consistent today.</p>
+                </div>
+                <div class="performance" id="performance-box">
+                    <span>🔥 Today's Performance</span>
+                    <h2 id="performance-score">0%</h2>
+                </div>
+            </div>
+
+            <!-- Human Feedback -->
+            <div class="feedback-line" id="feedback-line"></div>
+
+            <!-- Core 4 Cards -->
+            <div class="core-cards">
+                <div class="core-card">
+                    <div class="core-header">
+                        <span>🍽 Calories</span>
+                    </div>
+                    <div class="core-stats">
+                        <div><small>Target</small><strong id="cal-target">2000</strong></div>
+                        <div><small>Consumed</small><strong id="cal-consumed">0</strong></div>
+                        <div><small>Remaining</small><strong id="cal-remaining">2000</strong></div>
+                    </div>
+                    <div class="progress-bar"><div id="cal-progress" style="width:0%"></div></div>
+                </div>
+
+                <div class="core-card">
+                    <div class="core-header">
+                        <span>💪 Protein</span>
+                    </div>
+                    <div class="core-stats">
+                        <div><small>Target</small><strong id="pro-target">150g</strong></div>
+                        <div><small>Current</small><strong id="pro-current">0g</strong></div>
+                        <div><small>Remaining</small><strong id="pro-remaining">150g</strong></div>
+                    </div>
+                    <div class="progress-bar"><div id="pro-progress" style="width:0%"></div></div>
+                </div>
+
+                <div class="core-card">
+                    <div class="core-header">
+                        <span>🏋 Workout</span>
+                    </div>
+                    <div class="core-stats">
+                        <div><small>Status</small><strong id="workout-status" class="status-text">Not Logged</strong></div>
+                        <div><small>Exercises</small><strong id="workout-count">0</strong></div>
+                    </div>
+                </div>
+
+                <div class="core-card">
+                    <div class="core-header">
+                        <span>💧 Water</span>
+                    </div>
+                    <div class="core-stats">
+                        <div><small>Target</small><strong>8 glasses</strong></div>
+                        <div><small>Current</small><strong id="water-current">0</strong></div>
+                    </div>
+                    <div class="progress-bar"><div id="water-progress" style="width:0%"></div></div>
+                    <div class="water-actions" style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
+                        <button class="btn btn-sm" onclick="addWater(1)" style="font-size: 0.8rem; padding: 0.25rem 0.5rem;">+1</button>
+                        <button class="btn btn-sm" onclick="addWater(2)" style="font-size: 0.8rem; padding: 0.25rem 0.5rem;">+2</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insight Box -->
+            <div class="insight-box">
+                <h3>🧠 Habitly Insight</h3>
+                <ul id="insights"></ul>
+            </div>
+
+            <!-- Goal Progress -->
+            <div class="goal-section">
+                <h3>🎯 Goal Progress</h3>
+                <div class="goal-card">
+                    <div>
+                        <p><strong>Goal:</strong> <span id="goal-type">Lean Cut</span></p>
+                        <p><strong>Target Weight:</strong> <span id="goal-target">68kg</span></p>
+                        <p><strong>Current:</strong> <span id="goal-current">Weight not set</span></p>
+                        <p><strong>Progress:</strong> <span id="goal-progress-text" style="color: var(--primary); font-weight: 700;">0%</span></p>
+                    </div>
+                    <div class="goal-progress">
+                        <svg class="progress-ring" width="100" height="100">
+                            <circle class="progress-ring-bg" cx="50" cy="50" r="40"></circle>
+                            <circle class="progress-ring-fill" id="goal-ring" cx="50" cy="50" r="40"></circle>
+                        </svg>
+                        <div class="progress-text" id="goal-percent">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="glow-btn" onclick="openModal('mealModal')">
+                    <span class="glow-btn-text">Add Food</span>
+                </button>
+                <button class="glow-btn glow-btn-secondary" onclick="openModal('workoutModal')">
+                    <span class="glow-btn-text">Log Workout</span>
+                </button>
+            </div>
+
+            <!-- Dashboard Recommendation -->
+            <div class="recommendation-box" id="dashboard-recommendation">
+                <h4>💡 Smart Recommendation</h4>
+                <p id="dashboard-rec-text">Complete your profile to get personalized recommendations.</p>
+            </div>
+        </section>
+
+        <!-- Meals Section -->
+        <section id="meals" class="section">
+            <div class="header">
+                <h1>Meals</h1>
+                <button class="btn btn-success" onclick="openModal('mealModal')">
+                    <i class="fas fa-plus"></i> Add Meal
+                </button>
+            </div>
+
+            <!-- Daily Summary -->
+            <div class="daily-summary">
+                <div class="summary-item">
+                    <span>📊 Today Summary:</span>
+                    <strong>Calories: <span id="summary-cal">0</span> / <span id="summary-cal-target">2000</span></strong>
+                </div>
+                <div class="summary-item">
+                    <strong>Protein: <span id="summary-pro">0g</span> / <span id="summary-pro-target">150g</span></strong>
+                </div>
+                <div class="summary-item highlight-summary">
+                    <strong>Remaining: <span id="summary-remaining">2000</span> cal</strong>
+                </div>
+            </div>
+            <div class="summary-progress">
+                <div class="progress-bar"><div id="summary-cal-bar" style="width:0%"></div></div>
+                <div class="progress-bar"><div id="summary-pro-bar" style="width:0%"></div></div>
+            </div>
+
+            <!-- Smart Suggestion -->
+            <div class="meal-suggestion" id="meal-suggestion"></div>
+
+            <div class="meal-groups">
+                <div class="meal-group">
+                    <div class="meal-header">
+                        <h3><i class="fas fa-sun"></i> Breakfast</h3>
+                        <div class="meal-stats">
+                            <div class="stat-cal" id="breakfast-cal">0 cal</div>
+                            <div class="stat-pro" id="breakfast-pro">0g protein</div>
+                        </div>
+                    </div>
+                    <div id="breakfast-list"></div>
+                </div>
+
+                <div class="meal-group">
+                    <div class="meal-header">
+                        <h3><i class="fas fa-cloud-sun"></i> Lunch</h3>
+                        <div class="meal-stats">
+                            <div class="stat-cal" id="lunch-cal">0 cal</div>
+                            <div class="stat-pro" id="lunch-pro">0g protein</div>
+                        </div>
+                    </div>
+                    <div id="lunch-list"></div>
+                </div>
+
+                <div class="meal-group">
+                    <div class="meal-header">
+                        <h3><i class="fas fa-moon"></i> Dinner</h3>
+                        <div class="meal-stats">
+                            <div class="stat-cal" id="dinner-cal">0 cal</div>
+                            <div class="stat-pro" id="dinner-pro">0g protein</div>
+                        </div>
+                    </div>
+                    <div id="dinner-list"></div>
+                </div>
+
+                <div class="meal-group">
+                    <div class="meal-header">
+                        <h3><i class="fas fa-cookie-bite"></i> Snacks</h3>
+                        <div class="meal-stats">
+                            <div class="stat-cal" id="snacks-cal">0 cal</div>
+                            <div class="stat-pro" id="snacks-pro">0g protein</div>
+                        </div>
+                    </div>
+                    <div id="snacks-list"></div>
+                </div>
+            </div>
+
+            <!-- Meals Recommendation -->
+            <div class="recommendation-box" id="meals-recommendation">
+                <h4>🍽️ Nutrition Tip</h4>
+                <p id="meals-rec-text">Log your meals to get personalized nutrition recommendations.</p>
+            </div>
+        </section>
+
+        <!-- Workouts Section -->
+        <section id="workouts" class="section">
+            <div class="header">
+                <h1>Workouts</h1>
+                <button class="btn btn-warning" onclick="openModal('workoutModal')">
+                    <i class="fas fa-plus"></i> Add Workout
+                </button>
+            </div>
+
+            <!-- Weekly Summary -->
+            <div class="workout-summary">
+                <div class="summary-stat">
+                    <div class="stat-value" id="week-workouts-count">0</div>
+                    <div class="stat-label">Workouts</div>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-stat">
+                    <div class="stat-value" id="week-minutes">0</div>
+                    <div class="stat-label">Minutes</div>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-stat">
+                    <div class="stat-value" id="week-calories-burned">0</div>
+                    <div class="stat-label">Calories</div>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-stat highlight-stat">
+                    <div class="stat-value" id="week-streak">🔥 0</div>
+                    <div class="stat-label" id="streak-message">Day Streak</div>
+                </div>
+            </div>
+            <div class="workout-goal" id="workout-goal">
+                <span>Weekly Goal: <strong>5 workouts</strong></span>
+                <div class="goal-bar"><div id="workout-goal-bar" style="width:0%"></div></div>
+            </div>
+
+            <div id="workout-list" class="workout-list"></div>
+
+            <!-- Workouts Recommendation -->
+            <div class="recommendation-box" id="workouts-recommendation">
+                <h4>💪 Fitness Tip</h4>
+                <p id="workouts-rec-text">Start logging workouts to get personalized fitness recommendations.</p>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="header">
+                <h1>Profile</h1>
+                <button class="btn" onclick="openModal('profileModal')">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </button>
+            </div>
+
+            <!-- Profile Card -->
+            <div class="profile-card">
+                <div class="profile-hero-visual"></div>
+                <div class="profile-avatar-wrap">
+                    <div class="profile-avatar" onclick="openImageUpload()">
+                        <img id="profile-image" src="" alt="Profile" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                        <i id="profile-icon" class="fas fa-user"></i>
+                        <div class="camera-overlay">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 id="profile-name">User</h2>
+                <p id="profile-email">email@example.com</p>
+                <div class="profile-chip-list">
+                    <span class="profile-chip"><i class="fas fa-bullseye"></i> <span id="profile-goal">--</span></span>
+                    <span class="profile-chip"><i class="fas fa-bolt"></i> <span id="profile-activity">--</span></span>
+                    <span class="profile-chip profile-chip--phase" id="profile-phase-chip"><i class="fas fa-seedling"></i> <span id="profile-phase">Analyzing...</span></span>
+                </div>
+                <p class="profile-phase-note" id="profile-phase-note">Track a bit more to unlock your behavior phase.</p>
+                <input type="file" id="imageUpload" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                
+                <!-- Image Crop Modal -->
+                <div id="cropModal" class="modal">
+                    <div class="modal-content crop-modal-content">
+                        <div class="modal-header">
+                            <h2>Crop Profile Image</h2>
+                            <button onclick="closeCropModal()">&times;</button>
+                        </div>
+                        <div class="crop-container">
+                            <canvas id="cropCanvas" width="300" height="300"></canvas>
+                        </div>
+                        <div class="crop-controls">
+                            <button class="btn" onclick="applyCrop()">Apply</button>
+                            <button class="btn btn-outline" onclick="closeCropModal()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Completion -->
+            <div class="profile-completion">
+                <div class="completion-header">
+                    <span>Profile Completion</span>
+                    <strong id="completion-percent">0%</strong>
+                </div>
+                <div class="completion-bar">
+                    <div id="completion-fill" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="profile-stat-row">
+                <div class="profile-stat-card">
+                    <span>Age</span>
+                    <strong id="profile-age">--</strong>
+                </div>
+                <div class="profile-stat-card">
+                    <span>BMI</span>
+                    <strong id="profile-bmi">--</strong>
+                </div>
+                <div class="profile-stat-card">
+                    <span>Weight</span>
+                    <strong id="profile-weight">-- kg</strong>
+                </div>
+                <div class="profile-stat-card">
+                    <span>Height</span>
+                    <strong id="profile-height">-- cm</strong>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h3><i class="fas fa-bullseye"></i> Fitness Targets</h3>
+                <div class="info-grid profile-target-grid">
+                    <div class="info-item">
+                        <span>Daily Calorie Target</span>
+                        <strong id="profile-cal-target">2000</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>Protein Target</span>
+                        <strong id="profile-pro-target">150g</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>Weekly Workout Goal</span>
+                        <strong id="profile-workout-goal">5 days</strong>
+                    </div>
+                </div>
+            </div>
+            <!-- Account Actions -->
+            <div class="profile-actions">
+                <button class="action-btn" onclick="alert('Change password feature coming soon!')">
+                    <i class="fas fa-key"></i> Change Password
+                </button>
+                <button class="action-btn action-btn-danger" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress" class="section">
+            <div class="header">
+                <h1>Progress</h1>
+                <button class="btn btn-info" onclick="openModal('progressModal')">
+                    <i class="fas fa-plus"></i> Update Measurements
+                </button>
+            </div>
+
+            <!-- Goal Summary -->
+            <div class="progress-goal">
+                <div class="goal-info">
+                    <h3>🎯 Goal: Lean Cut</h3>
+                    <p>Target Waist: <strong>30 cm</strong> | Current: <strong id="goal-waist-current">--</strong></p>
+                </div>
+                <div class="goal-progress-bar">
+                    <div class="goal-progress-fill" id="goal-waist-bar" style="width:0%"></div>
+                </div>
+                <div class="goal-percent" id="goal-waist-percent">0% done</div>
+            </div>
+
+            <div class="progress-grid">
+                <!-- Weight Card -->
+                <div class="progress-card">
+                    <div class="progress-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <i class="fas fa-weight-scale"></i>
+                    </div>
+                    <div class="progress-info">
+                        <div class="progress-label">Weight</div>
+                        <div class="progress-value" id="weight-value">-- kg</div>
+                        <div class="progress-change" id="weight-change"></div>
+                        <div class="progress-date" id="weight-date">No data yet</div>
+                    </div>
+                </div>
+
+                <!-- Body Fat Card -->
+                <div class="progress-card">
+                    <div class="progress-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="progress-info">
+                        <div class="progress-label">Body Fat</div>
+                        <div class="progress-value" id="bodyfat-value">-- %</div>
+                        <div class="progress-change" id="bodyfat-change"></div>
+                        <div class="progress-date" id="bodyfat-date">No data yet</div>
+                    </div>
+                </div>
+
+                <!-- Chest Card -->
+                <div class="progress-card">
+                    <div class="progress-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                        <i class="fas fa-ruler-horizontal"></i>
+                    </div>
+                    <div class="progress-info">
+                        <div class="progress-label">Chest</div>
+                        <div class="progress-value" id="chest-value">-- cm</div>
+                        <div class="progress-change" id="chest-change"></div>
+                        <div class="progress-date" id="chest-date">No data yet</div>
+                    </div>
+                </div>
+
+                <!-- Waist Card -->
+                <div class="progress-card">
+                    <div class="progress-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-ruler"></i>
+                    </div>
+                    <div class="progress-info">
+                        <div class="progress-label">Waist</div>
+                        <div class="progress-value" id="waist-value">-- cm</div>
+                        <div class="progress-change" id="waist-change"></div>
+                        <div class="progress-date" id="waist-date">No data yet</div>
+                    </div>
+                </div>
+
+                <!-- Hips Card -->
+                <div class="progress-card">
+                    <div class="progress-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                        <i class="fas fa-ruler-horizontal"></i>
+                    </div>
+                    <div class="progress-info">
+                        <div class="progress-label">Hips</div>
+                        <div class="progress-value" id="hips-value">-- cm</div>
+                        <div class="progress-change" id="hips-change"></div>
+                        <div class="progress-date" id="hips-date">No data yet</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="progress-empty" id="progress-empty" style="display:none;">
+                <i class="fas fa-chart-line"></i>
+                <h3>Start tracking your body measurements</h3>
+                <p>Track your progress over time and achieve your fitness goals</p>
+                <button class="btn" onclick="openModal('progressModal')">Add First Measurement</button>
+            </div>
+
+            <!-- Progress Recommendation -->
+            <div class="recommendation-box" id="progress-recommendation">
+                <h4>📈 Progress Tip</h4>
+                <p id="progress-rec-text">Track measurements weekly to monitor your progress effectively.</p>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="section">
+            <div class="header">
+                <div>
+                    <h1>Reports</h1>
+                    <p>Weekly analysis and insights</p>
+                </div>
+                <div class="report-date" id="report-date-range"></div>
+            </div>
+
+            <!-- Weekly Overview Cards -->
+            <div class="report-overview">
+                <div class="report-card">
+                    <div class="report-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="report-info">
+                        <div class="report-label">Avg Daily Calories</div>
+                        <div class="report-value" id="report-avg-cal">0</div>
+                    </div>
+                </div>
+                <div class="report-card">
+                    <div class="report-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <div class="report-info">
+                        <div class="report-label">Avg Protein Intake</div>
+                        <div class="report-value" id="report-avg-pro">0g</div>
+                    </div>
+                </div>
+                <div class="report-card">
+                    <div class="report-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div class="report-info">
+                        <div class="report-label">Total Workout Minutes</div>
+                        <div class="report-value" id="report-workout-min">0</div>
+                    </div>
+                </div>
+                <div class="report-card">
+                    <div class="report-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-weight-scale"></i>
+                    </div>
+                    <div class="report-info">
+                        <div class="report-label">Weight Change</div>
+                        <div class="report-value" id="report-weight-change">0kg</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workout Summary -->
+            <div class="report-section">
+                <h3><i class="fas fa-chart-bar"></i> Workout Summary</h3>
+                <div class="report-workout-summary">
+                    <div class="summary-item">
+                        <span>Workouts This Week</span>
+                        <strong id="report-workout-count">0</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Most Frequent Type</span>
+                        <strong id="report-workout-type">--</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Total Calories Burned</span>
+                        <strong id="report-calories-burned">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Habitly Insight -->
+            <div class="report-insight" id="report-insight">
+                <h3>🧠 Habitly Insight</h3>
+                <p id="report-insight-text">Complete your daily tracking to get personalized insights.</p>
+            </div>
+
+            <!-- Completion Rate -->
+            <div class="report-section">
+                <h3><i class="fas fa-target"></i> Weekly Goal Progress</h3>
+                <div class="report-goal">
+                    <div class="goal-header">
+                        <span>Weekly Goal: <strong>5 workouts</strong></span>
+                        <span>Completed: <strong id="report-goal-completed">0/5</strong> (<span id="report-goal-percent">0%</span>)</span>
+                    </div>
+                    <div class="goal-bar">
+                        <div id="report-goal-bar" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="report-empty" id="report-empty" style="display:none;">
+                <i class="fas fa-chart-line"></i>
+                <h3>Start logging meals and workouts</h3>
+                <p>Generate your weekly report by tracking your daily activities</p>
+            </div>
+
+            <!-- Reports Recommendation -->
+            <div class="recommendation-box" id="reports-recommendation">
+                <h4>📉 Weekly Insight</h4>
+                <p id="reports-rec-text">Track consistently for 7 days to unlock detailed weekly insights.</p>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="section">
+            <div class="header">
+                <h1>Recent Activity</h1>
+                <p>Your latest meals, workouts, and progress updates</p>
+            </div>
+
+            <div id="historyList" class="history-list">
+                <div class="history-loading">Loading your activity...</div>
+            </div>
+
+            <!-- History Recommendation -->
+            <div class="recommendation-box" id="history-recommendation">
+                <h4>📋 Activity Tip</h4>
+                <p id="history-rec-text">Review your activity history to identify patterns and improve consistency.</p>
+            </div>
+        </section>
+    </main>
+
+    <button class="ai-fab" type="button" onclick="toggleAIChat()" aria-label="Open AI assistant">
+        <span class="ai-fab-icon" aria-hidden="true">
+            <span class="ai-gem-orb">
+                <span class="ai-gem-star star-main"></span>
+                <span class="ai-gem-star star-top"></span>
+                <span class="ai-gem-star star-bottom"></span>
+            </span>
+        </span>
+    </button>
+
+    <!-- AI Chat Panel -->
+    <div class="ai-chat-panel" id="aiChatPanel">
+        <div class="ai-chat-header">
+            <div class="ai-chat-title">
+                <img src="Screenshot_2026-03-04_001844-removebg-preview.png" alt="AI">
+                <span>AI Health Coach</span>
+            </div>
+            <button class="ai-chat-close" onclick="toggleAIChat()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="ai-chat-messages" id="aiChatMessages">
+            <div class="ai-message">
+                <div class="ai-message-avatar">
+                    <img src="Screenshot_2026-03-04_001844-removebg-preview.png" alt="AI">
+                </div>
+                <div class="ai-message-content">
+                    <p>Hi! I'm your AI health coach. Ask me anything about nutrition, workouts, or your progress!</p>
+                </div>
+            </div>
+        </div>
+        <div class="ai-chat-input">
+            <input type="text" id="aiChatInput" placeholder="Ask me anything..." onkeypress="if(event.key==='Enter') sendAIMessage()">
+            <button onclick="sendAIMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Meal Modal -->
+    <div id="mealModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Meal</h2>
+                <button onclick="closeModal('mealModal')">&times;</button>
+            </div>
+            <form onsubmit="addMeal(event)">
+                <div class="meal-type-tabs" aria-label="Meal type tabs">
+                    <button type="button" class="meal-type-tab active" data-meal-type="breakfast">Breakfast</button>
+                    <button type="button" class="meal-type-tab" data-meal-type="lunch">Lunch</button>
+                    <button type="button" class="meal-type-tab" data-meal-type="tea-break">Tea Break</button>
+                    <button type="button" class="meal-type-tab" data-meal-type="dinner">Dinner</button>
+                    <button type="button" class="meal-type-tab" data-meal-type="snacks">Snacks</button>
+                </div>
+                <input type="hidden" name="mealType" value="breakfast">
+                <input type="text" name="foodName" placeholder="Food name" required>
+                <input type="number" name="calories" placeholder="Calories" required>
+                <input type="number" name="protein" placeholder="Protein (g)" step="0.1">
+                <input type="number" name="carbs" placeholder="Carbs (g)" step="0.1">
+                <input type="number" name="fats" placeholder="Fats (g)" step="0.1">
+                <button type="submit" class="btn">Add Meal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Workout Modal -->
+    <div id="workoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Workout</h2>
+                <button onclick="closeModal('workoutModal')">&times;</button>
+            </div>
+            <form onsubmit="addWorkout(event)">
+                <input type="text" name="workoutName" placeholder="Workout name" required>
+                <select name="workoutType" required>
+                    <option value="">Select Category</option>
+                    <option value="cardio">Cardio</option>
+                    <option value="strength">Strength</option>
+                    <option value="yoga">Yoga</option>
+                    <option value="hiit">HIIT</option>
+                    <option value="sports">Sports</option>
+                </select>
+                <input type="number" name="duration" placeholder="Duration (min)" required>
+                <input type="number" name="caloriesBurned" placeholder="Calories burned">
+                <select name="intensity">
+                    <option value="low">Low Intensity</option>
+                    <option value="medium" selected>Medium Intensity</option>
+                    <option value="high">High Intensity</option>
+                </select>
+                <select name="location">
+                    <option value="gym">Gym</option>
+                    <option value="home" selected>Home</option>
+                    <option value="outdoor">Outdoor</option>
+                </select>
+                <textarea name="notes" placeholder="Notes (optional)" rows="2"></textarea>
+                <button type="submit" class="btn">Add Workout</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app-clean.js?v=20260304at"></script>
+
+    <!-- Progress Modal -->
+    <div id="progressModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Measurements</h2>
+                <button onclick="closeModal('progressModal')">&times;</button>
+            </div>
+            <form onsubmit="addProgress(event)">
+                <input type="number" name="weight" placeholder="Weight (kg)" step="0.1">
+                <input type="number" name="bodyfat" placeholder="Body Fat (%)" step="0.1">
+                <input type="number" name="chest" placeholder="Chest (cm)" step="0.1">
+                <input type="number" name="waist" placeholder="Waist (cm)" step="0.1">
+                <input type="number" name="hips" placeholder="Hips (cm)" step="0.1">
+                <button type="submit" class="btn">Save Measurements</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <button onclick="closeModal('profileModal')">&times;</button>
+            </div>
+            <form onsubmit="updateProfile(event)">
+                <input type="number" name="age" placeholder="Age" required>
+                <input type="number" name="height" placeholder="Height (cm)" step="0.1" required>
+                <input type="number" name="weight" placeholder="Weight (kg)" step="0.1" required>
+                <select name="goal" required>
+                    <option value="">Select Goal</option>
+                    <option value="lean-cut">Lean Cut</option>
+                    <option value="bulk">Bulk</option>
+                    <option value="maintain">Maintain</option>
+                </select>
+                <select name="activityLevel" required>
+                    <option value="">Select Activity Level</option>
+                    <option value="sedentary">Sedentary</option>
+                    <option value="light">Light</option>
+                    <option value="moderate">Moderate</option>
+                    <option value="active">Active</option>
+                    <option value="very-active">Very Active</option>
+                </select>
+                <input type="number" name="calorieTarget" placeholder="Daily Calorie Target" required>
+                <input type="number" name="proteinTarget" placeholder="Protein Target (g)" required>
+                <input type="number" name="workoutGoal" placeholder="Weekly Workout Goal (days)" min="1" max="7" required>
+                <button type="submit" class="btn">Save Profile</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

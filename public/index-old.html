@@ -1,0 +1,431 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habitly - Clinical Wellness Platform</title>
+    <link rel="stylesheet" href="landing.css?v=20260226g">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="intro-active">
+    <canvas id="particleCanvas"></canvas>
+    <div id="introOverlay" class="intro-overlay" aria-label="Habitly intro video">
+        <button type="button" id="introClose" class="intro-close" aria-label="Skip intro">
+            <img src="habitly_-removebg-preview.png" alt="" class="intro-close-logo">
+            <span>Skip Intro</span>
+        </button>
+        <video id="introVideo" class="intro-video" autoplay muted playsinline preload="auto">
+            <source src="Animation_Request_Fulfilled.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <header class="site-header">
+        <nav class="navbar" id="home">
+            <div class="nav-shell">
+                <a href="#home" class="brand" aria-label="Habitly home">
+                    <img src="habitly_-removebg-preview.png" alt="Habitly" class="brand-logo">
+                </a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="nav-center" id="navPanel">
+                    <button class="menu-close" id="menuClose" aria-label="Close menu">
+                        <i class="fas fa-xmark"></i>
+                    </button>
+                    <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#community">Community</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#how">How It Works</a>
+                </div>
+
+                <div class="nav-actions">
+                    <button id="themeToggle" class="theme-toggle" title="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <a href="#" id="navSignin" class="nav-signin" onclick="showLoginModal(event, this)">Login</a>
+                    <button type="button" class="nav-start" id="openQuiz">Get Started</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="hero-section">
+            <div class="hero-copy reveal-on-scroll">
+                <p class="kicker">Habitly Apps</p>
+                <h1 class="hero-title-3d">Step Into Intelligent Health Tracking</h1>
+                <p>Turn your daily habits into clear insights that guide smarter health decisions.</p>
+                <div class="hero-cta">
+                    <a href="#features" class="btn-secondary">Learn More</a>
+                    <button type="button" class="btn-primary" id="openQuizHero">Join The Waitlist</button>
+                </div>
+                <p class="mini-proof">4.9 stars • 1,200+ happy users</p>
+            </div>
+
+            <div class="hero-3d-card reveal-on-scroll">
+                <div class="card-3d-wrapper">
+                    <div class="card-3d-content">
+                        <div class="metric-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" class="circle-bg"/>
+                                <circle cx="50" cy="50" r="45" class="circle-progress" style="--progress: 75"/>
+                            </svg>
+                            <div class="metric-value">
+                                <strong>75%</strong>
+                                <span>Health Score</span>
+                            </div>
+                        </div>
+                        <div class="quick-stats">
+                            <div><i class="fas fa-bed"></i> 7.5h Sleep</div>
+                            <div><i class="fas fa-droplet"></i> 8 Glasses</div>
+                            <div><i class="fas fa-fire"></i> 2.4k Cal</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="workflow-section">
+            <p class="section-tag">How It Works</p>
+            <h2>Your Journey to Better Health</h2>
+            <div class="workflow-timeline">
+                <div class="workflow-step reveal-on-scroll" data-step="1">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+                    <h3>Create Profile</h3>
+                    <p>Set up your health profile with basic metrics like height, weight, and age</p>
+                </div>
+                <div class="workflow-step reveal-on-scroll" data-step="2">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="fas fa-calendar-check"></i></div>
+                    <h3>Track Daily</h3>
+                    <p>Log your sleep, water intake, meals, and physical activities every day</p>
+                </div>
+                <div class="workflow-step reveal-on-scroll" data-step="3">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Get Insights</h3>
+                    <p>View analytics, trends, and personalized recommendations for improvement</p>
+                </div>
+                <div class="workflow-step reveal-on-scroll" data-step="4">
+                    <div class="step-number">04</div>
+                    <div class="step-icon"><i class="fas fa-trophy"></i></div>
+                    <h3>Achieve Goals</h3>
+                    <p>Stay consistent, build healthy habits, and reach your wellness targets</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero-visual reveal-on-scroll">
+            <div class="visual-3d-container">
+                <div class="floating-card-3d card-1">
+                    <h4>Daily Streak</h4>
+                    <div class="streak-count">🔥 14 Days</div>
+                </div>
+                <div class="floating-card-3d card-2">
+                    <h4>BMI Status</h4>
+                    <div class="bmi-badge">Normal • 22.5</div>
+                </div>
+                <div class="floating-card-3d card-3">
+                    <h4>Weekly Goal</h4>
+                    <div class="goal-progress">
+                        <div class="progress-bar" style="--width: 85%"></div>
+                        <span>85% Complete</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-bar">
+            <div><strong>Quixana</strong></div>
+            <div><strong>Novadex</strong></div>
+            <div><strong>VIREON</strong></div>
+            <div><strong>Zenithia</strong></div>
+            <div><strong>Equinox</strong></div>
+        </section>
+
+        <section id="how" class="narrative-section">
+            <p class="section-tag">Why We Built This</p>
+            <h2>Good habits are hard<br><em>staying consistent is harder</em></h2>
+            <div class="story-grid">
+                <article class="story-card reveal-on-scroll">
+                    <div class="story-visual"></div>
+                    <div class="story-copy">
+                        <p class="story-label">The Challenge</p>
+                        <h3>Life gets in the way of<br><em>even the best intentions</em></h3>
+                        <p>We plan to exercise, sleep well, and eat better. Deadlines and distractions derail us. Consistency is the first thing lost.</p>
+                        <button type="button" class="btn-primary" onclick="document.getElementById('how').scrollIntoView({behavior: 'smooth'})">See Why It Happens</button>
+                    </div>
+                </article>
+                <article class="story-card reverse reveal-on-scroll">
+                    <div class="story-copy">
+                        <p class="story-label">The Reality</p>
+                        <h3>Motivation sparks quickly<br><em>but fades even faster</em></h3>
+                        <p>The first burst of energy feels unstoppable, but it fades fast. Without support, routines stall before they become a habit.</p>
+                        <button type="button" class="btn-primary" onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})">Discover Our Why</button>
+                    </div>
+                    <div class="story-visual second"></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="features" class="products-section">
+            <p class="section-tag">Our Features</p>
+            <h2>Features That Support Your Journey</h2>
+            <div class="feature-layout">
+                <article class="feature-wide reveal-on-scroll feature-3d">
+                    <div>
+                        <h3>Smart Health Dashboard</h3>
+                        <p>Track sleep, water intake, calories, and activities in one unified dashboard with real-time insights and personalized recommendations.</p>
+                        <div class="feature-badges">
+                            <span><i class="fas fa-check"></i> BMI Tracking</span>
+                            <span><i class="fas fa-check"></i> Weekly Analytics</span>
+                            <span><i class="fas fa-check"></i> Goal Setting</span>
+                        </div>
+                    </div>
+                    <div class="dashboard-preview">
+                        <div class="preview-card"><i class="fas fa-heart-pulse"></i> Health Score: 85%</div>
+                        <div class="preview-card"><i class="fas fa-fire"></i> 2,400 Cal Today</div>
+                        <div class="preview-card"><i class="fas fa-trophy"></i> 7 Day Streak</div>
+                    </div>
+                </article>
+                <div class="feature-pair">
+                    <article class="feature-card reveal-on-scroll feature-3d">
+                        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                        <h4>Progress Analytics</h4>
+                        <p>Visualize your health journey with detailed charts, trends, and weekly averages for all metrics.</p>
+                    </article>
+                    <article class="feature-card reveal-on-scroll feature-3d">
+                        <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                        <h4>Smart Reminders</h4>
+                        <p>Never miss a log with intelligent reminders that adapt to your daily routine and habits.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-band">
+            <p class="section-tag">Pricing Plan</p>
+            <h2>Turn Tracking Into <em>Real Results</em></h2>
+            <div class="result-cards">
+                <article class="result-card reveal-on-scroll">
+                    <h4>Wellness Balance Radar</h4>
+                    <p>Visualize nutrition, sleep, movement and stress in one quick view.</p>
+                </article>
+                <article class="result-card reveal-on-scroll">
+                    <h4>Habit Logbook</h4>
+                    <p>Mark streaks daily and get smart reminders when momentum slips.</p>
+                </article>
+                <article class="result-card reveal-on-scroll">
+                    <h4>Outcome Mapping</h4>
+                    <p>See which tiny habits improve energy, mood and recovery scores.</p>
+                </article>
+            </div>
+            <div class="start-strip">
+                <div>
+                    <p>Start with 14 days free</p>
+                    <small>No credit card required. Cancel anytime.</small>
+                </div>
+                <form class="start-form" onsubmit="event.preventDefault()">
+                    <input type="email" placeholder="Your work email" required>
+                    <button type="button" id="openQuizBand">Get Started</button>
+                </form>
+            </div>
+            <div class="stats-row">
+                <div><strong>170+</strong><span>Happier Users</span></div>
+                <div><strong>120+</strong><span>Better Consistency</span></div>
+                <div><strong>90+</strong><span>More Daily Energy</span></div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing-section">
+            <p class="section-tag">Pricing Plan</p>
+            <h2>Flexible plans for <em>every journey</em></h2>
+            <div class="pricing-grid">
+                <article class="price-card">
+                    <h4>Essential</h4>
+                    <p class="price">$102 <small>/month</small> <del>$148</del></p>
+                    <ul>
+                        <li>Daily habit and activity tracking</li>
+                        <li>Basic wellness dashboard</li>
+                        <li>Nutrition and hydration logs</li>
+                        <li>Standard email support</li>
+                    </ul>
+                    <a href="#" onclick="showSignupModal(event, this)">Choose Plan</a>
+                </article>
+                <article class="price-card featured">
+                    <h4>Growth</h4>
+                    <p class="price">$192 <small>/month</small> <del>$248</del></p>
+                    <ul>
+                        <li>Advanced health analytics</li>
+                        <li>Personalized habit tips</li>
+                        <li>Sleep and recovery tracking</li>
+                        <li>Priority chat and email support</li>
+                    </ul>
+                    <a href="#" onclick="showSignupModal(event, this)">Choose Plan</a>
+                </article>
+                <article class="price-card">
+                    <h4>Elite</h4>
+                    <p class="price">$328 <small>/month</small> <del>$409</del></p>
+                    <ul>
+                        <li>Integrate wearable health devices</li>
+                        <li>AI-powered progress insights</li>
+                        <li>Custom wellness plans</li>
+                        <li>24/7 premium support</li>
+                    </ul>
+                    <a href="#" onclick="showSignupModal(event, this)">Choose Plan</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Start Your Health Journey With Habitly</h2>
+            <p>From daily routines to long-term goals, Habitly helps you stay on track effortlessly.</p>
+            <button type="button" class="btn-primary" id="openQuizBottom">Join The Waitlist</button>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <h5>Company</h5>
+                <a href="#home">Home</a>
+                <a href="#features">Medication</a>
+                <a href="#how">How It Works</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+            <div>
+                <h5>Legal</h5>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-of-service.html">Terms & Conditions</a>
+                <a href="contact-us.html">Contact</a>
+                <a href="support.html">Support</a>
+            </div>
+            <div>
+                <h5>Newsletter</h5>
+                <form class="newsletter" onsubmit="event.preventDefault()">
+                    <input type="email" placeholder="Your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Habitly. All rights reserved.</p>
+            <div class="socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollToTop" class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div id="quizModal" class="quiz-modal" aria-hidden="true">
+        <div class="quiz-shell">
+            <button class="quiz-close" id="quizClose" aria-label="Close intake">&times;</button>
+            <div class="quiz-progress"><span id="quizProgressBar"></span></div>
+            <form id="intakeForm" class="quiz-steps">
+                <section class="quiz-step active" data-step="1">
+                    <h3>What are you primarily interested in?</h3>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="goal" value="Weight Loss" required> Weight Loss</label>
+                        <label><input type="radio" name="goal" value="Sexual Health"> Sexual Health</label>
+                        <label><input type="radio" name="goal" value="Daily Wellness"> Daily Wellness</label>
+                        <label><input type="radio" name="goal" value="Hair Growth"> Hair Growth</label>
+                    </div>
+                </section>
+                <section class="quiz-step" data-step="2">
+                    <h3>What is your current age range?</h3>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="age" value="18-29" required> 18-29</label>
+                        <label><input type="radio" name="age" value="30-44"> 30-44</label>
+                        <label><input type="radio" name="age" value="45-59"> 45-59</label>
+                        <label><input type="radio" name="age" value="60+"> 60+</label>
+                    </div>
+                </section>
+                <section class="quiz-step" data-step="3">
+                    <h3>How soon do you want to start?</h3>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="start" value="Immediately" required> Immediately</label>
+                        <label><input type="radio" name="start" value="Within 2 Weeks"> Within 2 Weeks</label>
+                        <label><input type="radio" name="start" value="Just Exploring"> Just Exploring</label>
+                    </div>
+                </section>
+                <section class="quiz-step" data-step="4">
+                    <h3>Where should we send your personalized recommendation?</h3>
+                    <input type="email" name="quizEmail" placeholder="Enter your email" required>
+                </section>
+                <div class="quiz-actions">
+                    <button type="button" id="quizBack" class="quiz-back">Back</button>
+                    <button type="button" id="quizNext" class="quiz-next">Next</button>
+                    <button type="submit" id="quizSubmit" class="quiz-next">Get My Plan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="loginModal" class="login-modal">
+        <div class="login-modal-content">
+            <div class="login-header">
+                <h2>Welcome Back</h2>
+                <span class="login-close" onclick="closeLoginModal()">&times;</span>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <input type="email" id="email" required placeholder=" ">
+                    <label for="email">Email</label>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" required placeholder=" ">
+                    <label for="password">Password</label>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+                <div class="login-options">
+                    <p>Don't have an account? <a href="#" onclick="showSignupModal(event, this)">Sign up</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="signupModal" class="login-modal">
+        <div class="login-modal-content">
+            <div class="login-header">
+                <h2>Create Account</h2>
+                <span class="login-close" onclick="closeSignupModal()">&times;</span>
+            </div>
+            <form id="signupForm" class="login-form">
+                <div class="form-group">
+                    <input type="text" id="signupName" required placeholder=" ">
+                    <label for="signupName">Full Name</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="signupEmail" required placeholder=" ">
+                    <label for="signupEmail">Email</label>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="signupPassword" required placeholder=" ">
+                    <label for="signupPassword">Password</label>
+                </div>
+                <button type="submit" class="login-btn">Create Account</button>
+                <div class="login-options">
+                    <p>Already have an account? <a href="#" onclick="showLoginModal(event, this)">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="landing.js?v=20260226a"></script>
+</body>
+</html>
